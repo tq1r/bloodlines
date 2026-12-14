@@ -312,6 +312,9 @@ public class ConfigManager {
             case BLOOD_ORC -> ResourceType.BLOODLUST;
             case UNDEAD -> ResourceType.SOUL_ESSENCE;
             case DRAGONBORN -> ResourceType.DRACONIC_FURY;
+            case SHADOW_STALKER -> ResourceType.SHADOW_ESSENCE;
+            case LIGHT_BEARER -> ResourceType.DIVINE_LIGHT;
+            case WILD_SHAMAN -> ResourceType.PRIMAL_SPIRIT;
         };
     }
 
@@ -392,21 +395,26 @@ public class ConfigManager {
         dailyCount = c.getInt("daily-contracts.count", 3);
     }
 
+    private static Object cfg_(Map<?, ?> map, String key, Object def) {
+        Object v = map.get(key);
+        return v == null ? def : v;
+    }
+
     private RaceQuest parseQuest(Map<?, ?> map, String chapter) {
-        String id = String.valueOf(map.getOrDefault("id", "QUEST"));
+        String id = String.valueOf(cfg_(map, "id", "QUEST"));
         String raceRaw = map.get("race") == null ? null : String.valueOf(map.get("race"));
         RaceType rt = raceRaw == null || raceRaw.equalsIgnoreCase("ANY") ? null : RaceType.fromString(raceRaw);
         return new RaceQuest(
                 id,
                 rt,
                 chapter,
-                String.valueOf(map.getOrDefault("name", id)),
-                String.valueOf(map.getOrDefault("description", "")),
-                String.valueOf(map.getOrDefault("objective", "KILL")),
-                toInt(map.getOrDefault("target", 1)),
-                toDouble(map.getOrDefault("xp", 100)),
-                toInt(map.getOrDefault("shards", 1)),
-                toInt(map.getOrDefault("fragments", 0)),
+                String.valueOf(cfg_(map, "name", id)),
+                String.valueOf(cfg_(map, "description", "")),
+                String.valueOf(cfg_(map, "objective", "KILL")),
+                toInt(cfg_(map, "target", 1)),
+                toDouble(cfg_(map, "xp", 100)),
+                toInt(cfg_(map, "shards", 1)),
+                toInt(cfg_(map, "fragments", 0)),
                 "DAILY".equals(chapter)
         );
     }
@@ -513,13 +521,13 @@ public class ConfigManager {
         for (Object o : bl) {
             if (o instanceof Map<?, ?> map) {
                 bosses.add(new BossConfig(
-                        String.valueOf(map.getOrDefault("id", "BOSS")),
-                        String.valueOf(map.getOrDefault("name", "Boss")),
-                        String.valueOf(map.getOrDefault("mob", "WARDEN")),
-                        toDouble(map.getOrDefault("health", 500)),
-                        toDouble(map.getOrDefault("damage", 12)),
-                        toDouble(map.getOrDefault("armor", 20)),
-                        toDouble(map.getOrDefault("speed", 0.25))));
+                        String.valueOf(cfg_(map, "id", "BOSS")),
+                        String.valueOf(cfg_(map, "name", "Boss")),
+                        String.valueOf(cfg_(map, "mob", "WARDEN")),
+                        toDouble(cfg_(map, "health", 500)),
+                        toDouble(cfg_(map, "damage", 12)),
+                        toDouble(cfg_(map, "armor", 20)),
+                        toDouble(cfg_(map, "speed", 0.25))));
             }
         }
         riftAstralShards = c.getInt("rifts.drops.astral-shards", 3);
@@ -531,11 +539,11 @@ public class ConfigManager {
         for (Object o : fl) {
             if (o instanceof Map<?, ?> map) {
                 @SuppressWarnings("unchecked")
-                Map<String, Integer> mats = (Map<String, Integer>) map.getOrDefault("materials", Map.of());
+                Map<String, Integer> mats = (Map<String, Integer>) cfg_(map, "materials", Map.of());
                 forgeRecipes.add(new ForgeRecipe(
-                        String.valueOf(map.getOrDefault("id", "RECIPE")),
-                        String.valueOf(map.getOrDefault("name", "Recipe")),
-                        String.valueOf(map.getOrDefault("race", "ANY")),
+                        String.valueOf(cfg_(map, "id", "RECIPE")),
+                        String.valueOf(cfg_(map, "name", "Recipe")),
+                        String.valueOf(cfg_(map, "race", "ANY")),
                         mats));
             }
         }

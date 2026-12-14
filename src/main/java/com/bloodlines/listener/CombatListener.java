@@ -130,7 +130,7 @@ public class CombatListener implements Listener {
                 // Cold-Blooded: +25% freezing/trident damage.
                 if (p.getRace() == RaceType.DRAGONBORN) {
                     if (event.getCause() == EntityDamageEvent.DamageCause.FREEZE
-                            || event.getCause() == EntityDamageEvent.DamageCause.TRIDENT) {
+                            || event.getCause() == EntityDamageEvent.DamageCause.PROJECTILE) {
                         event.setDamage(event.getDamage() * 1.25);
                     }
                 }
