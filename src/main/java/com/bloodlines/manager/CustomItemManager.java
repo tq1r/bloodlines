@@ -3,7 +3,7 @@ package com.bloodlines.manager;
 import com.bloodlines.BloodlinesPlugin;
 import com.bloodlines.util.ComponentUtil;
 import io.papermc.paper.datacomponent.DataComponentTypes;
-import io.papermc.paper.datacomponent.equippable.Equippable;
+import io.papermc.paper.datacomponent.item.Equippable;
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,7 +71,10 @@ public class CustomItemManager {
 
         // --- Data Components (Paper 26.3) ---
         if (cfg.customModelData() > 0) {
-            item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, cfg.customModelData());
+            item.setData(DataComponentTypes.CUSTOM_MODEL_DATA,
+                    io.papermc.paper.datacomponent.item.CustomModelData.customModelData()
+                            .addFloat((float) cfg.customModelData())
+                            .build());
         }
         if (cfg.itemModel() != null && !cfg.itemModel().isBlank()) {
             String[] parts = cfg.itemModel().split(":", 2);
@@ -92,9 +95,10 @@ public class CustomItemManager {
         if (isWeapon(mat)) {
             AttributeModifier mod = new AttributeModifier(
                     new NamespacedKey(plugin, itemId.toLowerCase() + "_dmg"),
-                    3.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.MAINHAND);
-            ItemAttributeModifiers mods = ItemAttributeModifiers.builder()
-                    .add(Attribute.ATTACK_DAMAGE, mod, ItemAttributeModifiers.Slot.MAINHAND)
+                    3.0, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
+            ItemAttributeModifiers mods = ItemAttributeModifiers.itemAttributes()
+                    .addModifier(Attribute.ATTACK_DAMAGE, mod, EquipmentSlotGroup.MAINHAND,
+                            io.papermc.paper.datacomponent.item.attribute.AttributeModifierDisplay.hidden())
                     .build();
             item.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS, mods);
         }
@@ -110,11 +114,11 @@ public class CustomItemManager {
         if (item == null || item.getType().isAir()) {
             return null;
         }
-        NamespacedKey model = item.getData(DataComponentTypes.ITEM_MODEL);
+        net.kyori.adventure.key.Key model = item.getData(DataComponentTypes.ITEM_MODEL);
         if (model == null) {
             return null;
         }
-        String key = model.getNamespace() + ":" + model.getKey();
+        String key = model.namespace() + ":" + model.value();
         for (var cfg : plugin.getConfigManager().getItems().values()) {
             if (key.equalsIgnoreCase(cfg.itemModel())) {
                 return cfg.id();

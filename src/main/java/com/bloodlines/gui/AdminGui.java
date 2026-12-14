@@ -45,7 +45,7 @@ public class AdminGui implements InventoryHolder {
         ItemStack item = new ItemStack(mat);
         ItemMeta meta = item.getItemMeta();
         meta.displayName(ComponentUtil.mm(name));
-        meta.setLore(java.util.Collections.singletonList(ComponentUtil.mm("<gray>" + lore + "</gray>")));
+        meta.lore(java.util.List.of(ComponentUtil.mm("<gray>" + lore + "</gray>")));
         item.setItemMeta(meta);
         inv.setItem(slot, item);
     }
@@ -70,13 +70,13 @@ public class AdminGui implements InventoryHolder {
         } else if (slot == 15) {
             clicker.sendMessage(ComponentUtil.mm("<yellow>Give item: use /race forge (player GUI) or server command to spawn item.</yellow>"));
         } else if (slot == 20) {
-            clicker.performCommand("bloodlines start");
+            ((org.bukkit.entity.Player) clicker).performCommand("bloodlines start");
             clicker.sendMessage(ComponentUtil.mm("<gold>Awakening started (or check status).</gold>"));
         } else if (slot == 22) {
-            clicker.performCommand("bloodlines reload");
+            ((org.bukkit.entity.Player) clicker).performCommand("bloodlines reload");
             clicker.sendMessage(ComponentUtil.mm("<cyan>Configs reloaded.</cyan>"));
         } else if (slot == 24) {
-            clicker.performCommand("bloodlines status");
+            ((org.bukkit.entity.Player) clicker).performCommand("bloodlines status");
         } else if (slot == 30) {
             clicker.sendMessage(ComponentUtil.mm("<red><bold>RESET CONFIRM</bold></red> — run <yellow>/bloodlines reset &lt;player&gt;</yellow> in chat to complete. This button is the second-step confirmation."));
         } else if (slot == 32) {

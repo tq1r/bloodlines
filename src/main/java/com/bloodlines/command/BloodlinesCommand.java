@@ -1,14 +1,14 @@
 package com.bloodlines.command;
 
 import com.bloodlines.BloodlinesPlugin;
-import com.bloodlines.gui.AdminGui;
 import com.bloodlines.model.PlayerProfile;
 import com.bloodlines.model.RaceType;
 import com.bloodlines.util.ComponentUtil;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.tree.LiteralArgumentBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -25,9 +25,9 @@ public class BloodlinesCommand {
         this.plugin = plugin;
     }
 
-    public LiteralArgumentBuilder<CommandSender> build() {
+    public LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("bloodlines")
-                .requires(s -> s.hasPermission("bloodlines.admin"))
+                .requires(s -> s.getSender().hasPermission("bloodlines.admin"))
                 .then(Commands.literal("start").executes(this::onStart))
                 .then(Commands.literal("status").executes(this::onStatus))
                 .then(Commands.literal("reload").executes(this::onReload))
@@ -42,13 +42,17 @@ public class BloodlinesCommand {
                                 .executes(this::onReset)));
     }
 
-    private int onStart(CommandContext<CommandSender> ctx) {
+    private CommandSender sender(CommandContext<CommandSourceStack> ctx) {
+        return ctx.getSource().getSender();
+    }
+
+    private int onStart(CommandContext<CommandSourceStack> ctx) {
         plugin.getRaceManager().startAwakening();
-        ctx.getSource().sendMessage(ComponentUtil.mm("<gold>Race Awakening started.</gold>"));
+        sender(ctx).sendMessage(ComponentUtil.mm("<gold>Race Awakening started.</gold>"));
         return 1;
     }
 
-    private int onStatus(CommandContext<CommandSender> ctx) {
+    private int onStatus(CommandContext<CommandSourceStack> ctx) {
         var dist = plugin.getRaceManager().raceDistribution();
         StringBuilder sb = new StringBuilder();
         sb.append("<gold><bold>Bloodlines Status</bold></gold>\n");
@@ -61,44 +65,44 @@ public class BloodlinesCommand {
         if (plugin.getEndgameManager().getState().isWarActive()) {
             sb.append("<gold>Race War ACTIVE</gold>\n");
         }
-        ctx.getSource().sendMessage(ComponentUtil.mm(sb.toString()));
+        sender(ctx).sendMessage(ComponentUtil.mm(sb.toString()));
         return 1;
     }
 
-    private int onReload(CommandContext<CommandSender> ctx) {
+    private int onReload(CommandContext<CommandSourceStack> ctx) {
         plugin.getConfigManager().loadAll();
-        ctx.getSource().sendMessage(ComponentUtil.mm("<green>Configs reloaded.</green>"));
+        sender(ctx).sendMessage(ComponentUtil.mm("<green>Configs reloaded.</green>"));
         return 1;
     }
 
-    private int onSetRace(CommandContext<CommandSender> ctx) {
+    private int onSetRace(CommandContext<CommandSourceStack> ctx) {
         String targetName = StringArgumentType.getString(ctx, "player");
         String raceRaw = StringArgumentType.getString(ctx, "race");
         RaceType race = RaceType.fromString(raceRaw);
         if (race == null) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>Unknown race: " + raceRaw + "</red>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>Unknown race: " + raceRaw + "</red>"));
             return 0;
         }
         Player target = Bukkit.getPlayerExact(targetName);
         if (target == null) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>Player not online: " + targetName + "</red>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>Player not online: " + targetName + "</red>"));
             return 0;
         }
         plugin.getRaceManager().assignRace(target, race);
-        ctx.getSource().sendMessage(ComponentUtil.mm("<green>Set " + target.getName() + " to " + race.getDisplayName() + ".</green>"));
+        sender(ctx).sendMessage(ComponentUtil.mm("<green>Set " + target.getName() + " to " + race.getDisplayName() + ".</green>"));
         return 1;
     }
 
-    private int onReset(CommandContext<CommandSender> ctx) {
+    private int onReset(CommandContext<CommandSourceStack> ctx) {
         String targetName = StringArgumentType.getString(ctx, "player");
         Player target = Bukkit.getPlayerExact(targetName);
         if (target == null) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>Player not online: " + targetName + "</red>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>Player not online: " + targetName + "</red>"));
             return 0;
         }
         PlayerProfile p = plugin.getRaceManager().getProfile(target);
         if (p == null) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>No profile for " + targetName + "</red>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>No profile for " + targetName + "</red>"));
             return 0;
         }
         p.setRace(null);
@@ -109,38 +113,38 @@ public class BloodlinesCommand {
         p.setAscensionTier(0);
         p.setResource(0.0);
         plugin.getRepository().save(p);
-        ctx.getSource().sendMessage(ComponentUtil.mm("<green>Reset " + target.getName() + " (race cleared; will re-roll on next start/join).</green>"));
+        sender(ctx).sendMessage(ComponentUtil.mm("<green>Reset " + target.getName() + " (race cleared; will re-roll on next start/join).</green>"));
         return 1;
     }
 
-    private int onUpdate(CommandContext<CommandSender> ctx) {
-        if (!ctx.getSource().hasPermission("bloodlines.admin")) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>You need bloodlines.admin.</red>"));
+    private int onUpdate(CommandContext<CommandSourceStack> ctx) {
+        if (!sender(ctx).hasPermission("bloodlines.admin")) {
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>You need bloodlines.admin.</red>"));
             return 0;
         }
         var checker = plugin.getUpdateChecker();
         if (checker == null) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>Update checker not initialized.</red>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>Update checker not initialized.</red>"));
             return 0;
         }
         checker.check();
         if (checker.isUpdateAvailable()) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<gold>Update available: <white>" + checker.getLatestTag() + "</white></gold> — download from GitHub releases or use /bloodlines update to fetch."));
+            sender(ctx).sendMessage(ComponentUtil.mm("<gold>Update available: <white>" + checker.getLatestTag() + "</white></gold> — download from GitHub releases."));
         } else {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<green>No update available (current: " + plugin.getDescription().getVersion() + ").</green>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<green>No update available (current: " + plugin.getDescription().getVersion() + ").</green>"));
         }
         return 1;
     }
 
-    private int onAdmin(CommandContext<CommandSender> ctx) {
-        if (!ctx.getSource().hasPermission("bloodlines.admin")) {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>Requires bloodlines.admin</red>"));
+    private int onAdmin(CommandContext<CommandSourceStack> ctx) {
+        if (!sender(ctx).hasPermission("bloodlines.admin")) {
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>Requires bloodlines.admin</red>"));
             return 0;
         }
-        if (ctx.getSource() instanceof org.bukkit.entity.Player p) {
+        if (sender(ctx) instanceof Player p) {
             plugin.getAdminGui().open(p);
         } else {
-            ctx.getSource().sendMessage(ComponentUtil.mm("<red>Players only.</red>"));
+            sender(ctx).sendMessage(ComponentUtil.mm("<red>Players only.</red>"));
         }
         return 1;
     }
