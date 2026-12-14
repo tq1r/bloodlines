@@ -1,0 +1,173 @@
+# ============================================================
+#  Bloodlines — endgame.yml
+#  Post-Ender-Dragon systems: Ascension, Rifts/Bosses, Forge, Race Wars.
+# ============================================================
+
+endgame:
+  enabled: true
+  # World Awakening fires on the FIRST Ender Dragon kill (persisted in DB).
+  require-dragon-kill: true
+
+ascension:
+  max-tier: 3
+  required-level: 50
+  # Materials required per tier (material: amount). Essence Cores are custom
+  # items from items.yml (ESSENCE_CORE) dropped by World Bosses.
+  costs:
+    1:
+      DRAGON_BREATH: 4
+      NETHERITE_INGOT: 2
+      ECHO_SHARD: 8
+      NETHER_STAR: 1
+      ESSENCE_CORE: 1
+    2:
+      DRAGON_BREATH: 8
+      NETHERITE_INGOT: 4
+      ECHO_SHARD: 16
+      NETHER_STAR: 2
+      ESSENCE_CORE: 2
+    3:
+      DRAGON_BREATH: 16
+      NETHERITE_INGOT: 8
+      ECHO_SHARD: 32
+      NETHER_STAR: 4
+      ESSENCE_CORE: 4
+  perks:
+    1:
+      description: "Awakened abilities, +10% XP, chat prefix [Ascended I]"
+      xp-multiplier: 1.10
+      prefix: "<gold>[Ascended I]</gold> "
+    2:
+      description: "Awakened abilities+, +20% XP, +5% drop luck, prefix [Ascended II]"
+      xp-multiplier: 1.20
+      luck-bonus: 0.05
+      prefix: "<gold>[Ascended II]</gold> "
+    3:
+      description: "Awakened abilities++, +30% XP, +10% drop luck, prefix [Ascended III]"
+      xp-multiplier: 1.30
+      luck-bonus: 0.10
+      prefix: "<gradient:#f59e0b:#ef4444>[Ascended III]</gradient> "
+
+rifts:
+  # How often (minutes) a rift spawns somewhere in the world.
+  spawn-interval-minutes: 20
+  # Waves of mobs to clear before the boss.
+  waves: 3
+  mobs-per-wave: 8
+  # Bosses cycle through these (vanilla mobs + custom attributes).
+  bosses:
+    - id: ABYSSAL_WARDEN
+      name: "Abyssal Warden"
+      mob: WARDEN
+      health: 500.0
+      damage: 12.0
+      armor: 20.0
+      speed: 0.25
+    - id: ELEMENTAL_TITAN
+      name: "Elemental Titan"
+      mob: IRON_GOLEM
+      health: 600.0
+      damage: 14.0
+      armor: 25.0
+      speed: 0.22
+    - id: VOID_REAPER
+      name: "Void Reaper"
+      mob: WITHER_SKELETON
+      health: 450.0
+      damage: 16.0
+      armor: 15.0
+      speed: 0.30
+    - id: STORM_DRAKE
+      name: "Storm Drake"
+      mob: ENDER_DRAGON
+      health: 800.0
+      damage: 18.0
+      armor: 20.0
+      speed: 0.28
+  drops:
+    astral-shards: 3
+    boss-essence-chance: 0.50
+    blueprint-chance: 0.25
+
+forge:
+  # Multi-step crafting: /race forge -> pick recipe -> pay materials.
+  recipes:
+    - id: MOONWEAVE_BOW
+      name: "Moonweave Bow"
+      race: HIGH_ELF
+      materials:
+        BOW: 1
+        NETHER_STAR: 1
+        ECHO_SHARD: 4
+        ASTRAL_SHARD: 2
+    - id: EARTHBREAKER_WARHAMMER
+      name: "Earthbreaker Warhammer"
+      race: MOUNTAIN_DWARF
+      materials:
+        NETHERITE_AXE: 1
+        NETHERITE_INGOT: 2
+        ECHO_SHARD: 4
+        ASTRAL_SHARD: 2
+    - id: GOREHOWL_CLEAVER
+      name: "Gorehowl Cleaver"
+      race: BLOOD_ORC
+      materials:
+        NETHERITE_SWORD: 1
+        NETHER_STAR: 1
+        BOSS_ESSENCE: 2
+        ASTRAL_SHARD: 2
+    - id: SOULREAPER_SCYTHE
+      name: "Soulreaper Scythe"
+      race: UNDEAD
+      materials:
+        NETHERITE_HOE: 1
+        SOUL_LANTERN: 1
+        BOSS_ESSENCE: 2
+        ASTRAL_SHARD: 2
+    - id: WYRMFIRE_GREATSWORD
+      name: "Wyrmfire Greatsword"
+      race: DRAGONBORN
+      materials:
+        NETHERITE_SWORD: 1
+        DRAGON_BREATH: 2
+        BOSS_ESSENCE: 2
+        ASTRAL_SHARD: 2
+    - id: RELIC_RIFT_TALISMAN
+      name: "Rift Talisman (Relic)"
+      race: ANY
+      materials:
+        COMPASS: 1
+        ECHO_SHARD: 8
+        ASTRAL_SHARD: 3
+    - id: RELIC_AEGIS
+      name: "Aegis of Defiance (Relic)"
+      race: ANY
+      materials:
+        TOTEM_OF_UNDYING: 1
+        NETHER_STAR: 1
+        BOSS_ESSENCE: 2
+    - id: RELIC_AURA_STONE
+      name: "Aura Stone (Relic)"
+      race: ANY
+      materials:
+        BEACON: 1
+        NETHERITE_INGOT: 2
+        ASTRAL_SHARD: 3
+
+race-wars:
+  enabled: true
+  # Schedule: daily at this hour (24h, server local). 0 = manual only.
+  daily-hour: 19
+  # Capture duration in minutes.
+  capture-minutes: 15
+  # Buffs granted to the winning race for 24 hours.
+  buffs:
+    xp-multiplier: 1.15
+    luck-bonus: 0.10
+  # Beacon location (world, x, y, z). Set per-server.
+  beacon:
+    world: world
+    x: 0.0
+    y: 80.0
+    z: 0.0
+    radius: 10.0

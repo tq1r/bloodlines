@@ -1,0 +1,527 @@
+# ============================================================
+#  Bloodlines — skills.yml
+#  3 branches per race: COMBAT / UTILITY / PASSIVE.
+#  1 Skill Point per Race Level. GUI: Red=Locked, Yellow=Available, Lime=Unlocked.
+#  effect: free-form key consumed by SkillTreeManager (see code comments).
+# ============================================================
+
+skills:
+  # ---------------- HIGH ELF ----------------
+  ELF_COMBAT_1:
+    race: HIGH_ELF
+    branch: COMBAT
+    name: "Sharpshooter"
+    description: "Arrows fly 20% faster and deal +10% damage."
+    cost: 1
+    requires: []
+    icon: BOW
+    effect: "bow-velocity:0.20,bow-damage:0.10"
+  ELF_COMBAT_2:
+    race: HIGH_ELF
+    branch: COMBAT
+    name: "Starfall Mastery"
+    description: "Starfall Volley rains 7 arrows instead of 5."
+    cost: 2
+    requires: [ELF_COMBAT_1]
+    icon: FIREWORK_ROCKET
+    effect: "starfall-arrows:7"
+  ELF_COMBAT_3:
+    race: HIGH_ELF
+    branch: COMBAT
+    name: "Moonlit Precision"
+    description: "Critical chance +15% with bows at night."
+    cost: 3
+    requires: [ELF_COMBAT_2]
+    icon: CROSSBOW
+    effect: "crit-chance:0.15"
+  ELF_UTILITY_1:
+    race: HIGH_ELF
+    branch: UTILITY
+    name: "Wind Rider"
+    description: "Gale Step cooldown -30%."
+    cost: 1
+    requires: []
+    icon: FEATHER
+    effect: "gale-cooldown:0.70"
+  ELF_UTILITY_2:
+    race: HIGH_ELF
+    branch: UTILITY
+    name: "Forest Strider"
+    description: "No fall damage anywhere (not just leaves/grass)."
+    cost: 2
+    requires: [ELF_UTILITY_1]
+    icon: OAK_LEAVES
+    effect: "fall-immunity:1.0"
+  ELF_PASSIVE_1:
+    race: HIGH_ELF
+    branch: PASSIVE
+    name: "Sturdy Frame"
+    description: "Mitigates Frail Constitution: +2.0 max HP."
+    cost: 2
+    requires: []
+    icon: HEART
+    effect: "max-hp:2.0"
+  ELF_PASSIVE_2:
+    race: HIGH_ELF
+    branch: PASSIVE
+    name: "Astral Reservoir"
+    description: "+25 max Astral Mana and +25% regen."
+    cost: 3
+    requires: [ELF_PASSIVE_1]
+    icon: NETHER_STAR
+    effect: "mana-max:25,mana-regen:0.25"
+
+  # ---------------- MOUNTAIN DWARF ----------------
+  DWARF_COMBAT_1:
+    race: MOUNTAIN_DWARF
+    branch: COMBAT
+    name: "Seismic Mastery"
+    description: "Seismic Slam radius +2 blocks and +25% damage."
+    cost: 1
+    requires: []
+    icon: TNT
+    effect: "slam-radius:2,slam-damage:0.25"
+  DWARF_COMBAT_2:
+    race: MOUNTAIN_DWARF
+    branch: COMBAT
+    name: "Runebound Edge"
+    description: "Melee damage +10% while Forge Heat > 50."
+    cost: 2
+    requires: [DWARF_COMBAT_1]
+    icon: DIAMOND_SWORD
+    effect: "heat-damage:0.10"
+  DWARF_UTILITY_1:
+    race: MOUNTAIN_DWARF
+    branch: UTILITY
+    name: "Efficient Smith"
+    description: "Runic Overdrive lasts 30s instead of 20s."
+    cost: 1
+    requires: []
+    icon: FURNACE
+    effect: "overdrive-duration:10"
+  DWARF_UTILITY_2:
+    race: MOUNTAIN_DWARF
+    branch: UTILITY
+    name: "Stone Swimmer"
+    description: "Mitigates Heavy Bones: swim speed penalty removed."
+    cost: 2
+    requires: [DWARF_UTILITY_1]
+    icon: BUCKET
+    effect: "swim-penalty:0.0"
+  DWARF_PASSIVE_1:
+    race: MOUNTAIN_DWARF
+    branch: PASSIVE
+    name: "Deep Delver"
+    description: "+50% bonus ore drops when below Y=0."
+    cost: 2
+    requires: []
+    icon: DEEPSLATE_DIAMOND_ORE
+    effect: "deep-ore-bonus:0.50"
+  DWARF_PASSIVE_2:
+    race: MOUNTAIN_DWARF
+    branch: PASSIVE
+    name: "Elytra of Stone"
+    description: "Elytra works at 50% efficiency (full with Ascension)."
+    cost: 3
+    requires: [DWARF_PASSIVE_1]
+    icon: ELYTRA
+    effect: "elytra-efficiency:0.50"
+
+  # ---------------- BLOOD ORC ----------------
+  ORC_COMBAT_1:
+    race: BLOOD_ORC
+    branch: COMBAT
+    name: "Bloodthirst"
+    description: "Adrenaline Rush bonus +10% (up to +45%)."
+    cost: 1
+    requires: []
+    icon: REDSTONE
+    effect: "adrenaline-bonus:0.10"
+  ORC_COMBAT_2:
+    race: BLOOD_ORC
+    branch: COMBAT
+    name: "Executioner"
+    description: "Executioner's Leap true damage +50%."
+    cost: 2
+    requires: [ORC_COMBAT_1]
+    icon: NETHERITE_AXE
+    effect: "execute-damage:0.50"
+  ORC_COMBAT_3:
+    race: BLOOD_ORC
+    branch: COMBAT
+    name: "Warlord's Roar"
+    description: "Blood Roar radius +2 and duration +4s."
+    cost: 3
+    requires: [ORC_COMBAT_2]
+    icon: GOAT_HORN
+    effect: "roar-radius:2,roar-duration:4"
+  ORC_UTILITY_1:
+    race: BLOOD_ORC
+    branch: UTILITY
+    name: "Iron Gut"
+    description: "Meat nutrition bonus doubled."
+    cost: 1
+    requires: []
+    icon: COOKED_BEEF
+    effect: "meat-bonus:1.0"
+  ORC_PASSIVE_1:
+    race: BLOOD_ORC
+    branch: PASSIVE
+    name: "Arcane Ward"
+    description: "Mitigates Arcane Susceptibility: magic damage taken -10%."
+    cost: 2
+    requires: []
+    icon: TOTEM_OF_UNDYING
+    effect: "magic-resist:0.10"
+  ORC_PASSIVE_2:
+    race: BLOOD_ORC
+    branch: PASSIVE
+    name: "Blood Reservoir"
+    description: "+25 max Bloodlust and slower decay."
+    cost: 3
+    requires: [ORC_PASSIVE_1]
+    icon: REDSTONE_BLOCK
+    effect: "rage-max:25,rage-decay:0.50"
+
+  # ---------------- UNDEAD ----------------
+  UNDEAD_COMBAT_1:
+    race: UNDEAD
+    branch: COMBAT
+    name: "Soul Harvester"
+    description: "Kills grant +5 Soul Essence."
+    cost: 1
+    requires: []
+    icon: SOUL_LANTERN
+    effect: "soul-per-kill:5"
+  UNDEAD_COMBAT_2:
+    race: UNDEAD
+    branch: COMBAT
+    name: "Thrall Master"
+    description: "Raise Thralls summons 4 minions for 45s."
+    cost: 2
+    requires: [UNDEAD_COMBAT_1]
+    icon: SKELETON_SKULL
+    effect: "thralls:4,thrall-duration:15"
+  UNDEAD_COMBAT_3:
+    race: UNDEAD
+    branch: COMBAT
+    name: "Siphon Mastery"
+    description: "Soul Siphon drains 50% faster."
+    cost: 3
+    requires: [UNDEAD_COMBAT_2]
+    icon: BEACON
+    effect: "siphon-rate:0.50"
+  UNDEAD_UTILITY_1:
+    race: UNDEAD
+    branch: UTILITY
+    name: "Shade Walker"
+    description: "Sun damage ticks 50% slower."
+    cost: 1
+    requires: []
+    icon: BLACK_WOOL
+    effect: "sun-damage:0.50"
+  UNDEAD_PASSIVE_1:
+    race: UNDEAD
+    branch: PASSIVE
+    name: "Sunward Blessing"
+    description: "Mitigates Curse of the Sun: Weakness removed in sunlight."
+    cost: 2
+    requires: []
+    icon: SUNFLOWER
+    effect: "sun-weakness:0.0"
+  UNDEAD_PASSIVE_2:
+    race: UNDEAD
+    branch: PASSIVE
+    name: "Soul Reservoir"
+    description: "+25 max Soul Essence."
+    cost: 3
+    requires: [UNDEAD_PASSIVE_1]
+    icon: SOUL_SOIL
+    effect: "soul-max:25"
+
+  # ---------------- DRAGONBORN ----------------
+  DRAGON_COMBAT_1:
+    race: DRAGONBORN
+    branch: COMBAT
+    name: "Wyrmfire"
+    description: "Dragon's Breath cone +2 blocks and +25% damage."
+    cost: 1
+    requires: []
+    icon: BLAZE_POWDER
+    effect: "breath-radius:2,breath-damage:0.25"
+  DRAGON_COMBAT_2:
+    race: DRAGONBORN
+    branch: COMBAT
+    name: "Skybreaker"
+    description: "Skyward Launch shockwave +50% damage."
+    cost: 2
+    requires: [DRAGON_COMBAT_1]
+    icon: FIREWORK_ROCKET
+    effect: "launch-damage:0.50"
+  DRAGON_UTILITY_1:
+    race: DRAGONBORN
+    branch: UTILITY
+    name: "Thermal Soar"
+    description: "Fury regen +50% near lava/fire."
+    cost: 1
+    requires: []
+    icon: LAVA_BUCKET
+    effect: "lava-regen:0.50"
+  DRAGON_UTILITY_2:
+    race: DRAGONBORN
+    branch: UTILITY
+    name: "Glacier Heart"
+    description: "Mitigates Cold-Blooded: Slowness/Fatigue removed in snow."
+    cost: 2
+    requires: [DRAGON_UTILITY_1]
+    icon: PACKED_ICE
+    effect: "cold-penalty:0.0"
+  DRAGON_PASSIVE_1:
+    race: DRAGONBORN
+    branch: PASSIVE
+    name: "Thick Scales"
+    description: "+2 natural armor points (total 6 without chestplate)."
+    cost: 2
+    requires: []
+    icon: DRAGON_SCALE
+    effect: "natural-armor:2.0"
+  DRAGON_PASSIVE_2:
+    race: DRAGONBORN
+    branch: PASSIVE
+    name: "Fury Reservoir"
+    description: "+25 max Draconic Fury and +25% regen."
+    cost: 3
+    requires: [DRAGON_PASSIVE_1]
+    icon: DRAGON_EGG
+    effect: "fury-max:25,fury-regen:0.25"
+
+  # === SHADOW STALKER (Shadow Stalker / Void Assassin) ===
+  SHADOW_COMBAT_1:
+    race: SHADOW_STALKER
+    branch: COMBAT
+    name: "Shadow Strike"
+    description: "Melee attacks deal +15% bonus damage to unaware targets."
+    cost: 2
+    requires: []
+    icon: IRON_SWORD
+    effect: "backstab-damage:0.30,directional:1"
+  SHADOW_COMBAT_2:
+    race: SHADOW_STALKER
+    branch: COMBAT
+    name: "Poison Mastery"
+    description: "Poison duration +3s and +10% poison damage."
+    cost: 2
+    requires: [SHADOW_COMBAT_1]
+    icon: SPIDER_EYE
+    effect: "poison-duration:3,poison-damage:0.10"
+  SHADOW_COMBAT_3:
+    race: SHADOW_STALKER
+    branch: COMBAT
+    name: "Phantom Edge"
+    description: "Critical strikes apply Blindness II for 4s."
+    cost: 3
+    requires: [SHADOW_COMBAT_2]
+    icon: DIAMOND_SWORD
+    effect: "blind-crit:2,blind-duration:4"
+  SHADOW_COMBAT_4:
+    race: SHADOW_STALKER
+    branch: COMBAT
+    name: "Night Blades"
+    description: "+1 damage per target killed in darkness (max +4)."
+    cost: 3
+    requires: [SHADOW_COMBAT_3]
+    icon: NETHERITE_SWORD
+    effect: "dark-kill-bonus:1"
+  SHADOW_UTILITY_1:
+    race: SHADOW_STALKER
+    branch: UTILITY
+    name: "Stealth Path"
+    description: "Sneaking in darkness grants Speed II and removes footstep sounds."
+    cost: 2
+    requires: []
+    icon: LEATHER_BOOTS
+    effect: "dark-stealth:2,silent:1"
+  SHADOW_UTILITY_2:
+    race: SHADOW_STALKER
+    branch: UTILITY
+    name: "Shadow Step"
+    description: "Short-range teleport (max 3 blocks) while sneaking costs 5 Shadow Essence but avoids fall damage."
+    cost: 2
+    requires: [SHADOW_UTILITY_1]
+    icon: ENDER_PEARL
+    effect: "shadow-teleport:3"
+  SHADOW_UTILITY_3:
+    race: SHADOW_STALKER
+    branch: UTILITY
+    name: "Trap Sense"
+    description: "Auto-detects hidden redstone/trap mechanisms within 8 blocks."
+    cost: 2
+    requires: [SHADOW_UTILITY_2]
+    icon: REDSTONE
+    effect: "trap-detect:8"
+  SHADOW_PASSIVE_1:
+    race: SHADOW_STALKER
+    branch: PASSIVE
+    name: "Umbral Veil"
+    description: "+20% invisibility duration and +10% shadow resistance."
+    cost: 2
+    requires: []
+    icon: BLACK_STAINED_GLASS
+    effect: "veil-duration:0.2,shadow-resist:0.10"
+  SHADOW_PASSIVE_2:
+    race: SHADOW_STALKER
+    branch: PASSIVE
+    name: "Poison Edge"
+    description: "Reduces poison self-damage by half and improves poison application."
+    cost: 3
+    requires: [SHADOW_PASSIVE_1]
+    icon: SPIDER_EYE
+    effect: "poison-self-reduce:0.50"
+  SHADOW_PASSIVE_3:
+    race: SHADOW_STALKER
+    branch: PASSIVE
+    name: "Void Presence"
+    description: "Nearby hostile mobs have -10% attack speed; allies within 4 blocks gain +2 armor."
+    cost: 3
+    requires: [SHADOW_PASSIVE_2]
+    icon: OBSIDIAN
+    effect: "void-presence:1"
+
+  # === LIGHT BEARER (Light Bearer / Holy Paladin) ===
+  LIGHT_COMBAT_1:
+    race: LIGHT_BEARER
+    branch: COMBAT
+    name: "Holy Strike"
+    description: "+15% damage vs undead and hostile mobs; heals 1 heart on undead kill."
+    cost: 2
+    requires: []
+    icon: GOLDEN_SWORD
+    effect: "undead-burn:0.25,directional:1,undead-heal:1"
+  LIGHT_COMBAT_2:
+    race: LIGHT_BEARER
+    branch: COMBAT
+    name: "Divine Smite"
+    description: "Next melee hit applies Blindness I to undead for 5s and +25% damage."
+    cost: 2
+    requires: [LIGHT_COMBAT_1]
+    icon: DIAMOND_SWORD
+    effect: "divine-smite:0.25,blind-undead:5"
+  LIGHT_COMBAT_3:
+    race: LIGHT_BEARER
+    branch: COMBAT
+    name: "Sacred Flame"
+    description: "Melee hits have 15% chance to ignite undead for 3s; +0.5 fire damage."
+    cost: 3
+    requires: [LIGHT_COMBAT_2]
+    icon: BLAZE_POWDER
+    effect: "sacred-flame:0.15,fire-damage:0.5"
+  LIGHT_UTILITY_1:
+    race: LIGHT_BEARER
+    branch: UTILITY
+    name: "Healing Word"
+    description: "Healing ability costs -30% Divine Light; allies regenerate faster near you."
+    cost: 2
+    requires: []
+    icon: APPLE
+    effect: "heal-cost-reduce:0.30,ally-regen:0.10"
+  LIGHT_UTILITY_2:
+    race: LIGHT_BEARER
+    branch: UTILITY
+    name: "Light Shield"
+    description: "+2 natural armor points against undead attacks; resist wither."
+    cost: 2
+    requires: [LIGHT_UTILITY_1]
+    icon: SHIELD
+    effect: "undead-armor:2,withers-resist:1"
+  LIGHT_UTILITY_3:
+    race: LIGHT_BEARER
+    branch: UTILITY
+    name: "Sanctuary"
+    description: "Creates a protected 6-block radius where allies cannot take fall damage and receive +Regeneration I."
+    cost: 3
+    requires: [LIGHT_UTILITY_2]
+    icon: BEACON
+    effect: "sanctuary:1"
+  LIGHT_PASSIVE_1:
+    race: LIGHT_BEARER
+    branch: PASSIVE
+    name: "Blessed Aura"
+    description: "+15% aura radius and +1 regeneration level to allies."
+    cost: 2
+    requires: []
+    icon: GOLDEN_APPLE
+    effect: "aura-radius:0.15,aura-regen:1"
+  LIGHT_PASSIVE_2:
+    race: LIGHT_BEARER
+    branch: PASSIVE
+    name: "Holy Strike"
+    description: "Undead kills restore 2 Divine Light; undead within 5 blocks take periodic light damage."
+    cost: 3
+    requires: [LIGHT_PASSIVE_1]
+    icon: SUNFLOWER
+    effect: "holy-kill-restore:2,undead-light-dmg:1"
+  LIGHT_PASSIVE_3:
+    race: LIGHT_BEARER
+    branch: PASSIVE
+    name: "Solar Heart"
+    description: "Maximum Divine Light +30; sunlight regeneration doubled; immunity to Wither."
+    cost: 3
+    requires: [LIGHT_PASSIVE_2]
+    icon: SUNFLOWER
+    effect: "light-max:30,light-doubled:1,withers-immunity:1"
+
+  # === WILD SHAMAN (Wild Shaman / Primal Caller) ===
+  WILD_COMBAT_1:
+    race: WILD_SHAMAN
+    branch: COMBAT
+    name: "Beast Claw"
+    description: "+15% melee damage when a companion is active; companions deal +10% damage."
+    cost: 2
+    requires: []
+    icon: IRON_SWORD
+    effect: "beast-claw:0.15,companion-dmg:0.10"
+  WILD_COMBAT_2:
+    race: WILD_SHAMAN
+    branch: COMBAT
+    name: "Primal Roar"
+    description: "Ability cooldown reduced by 15% after using Summon Beast; allies gain +Strength I for 5s."
+    cost: 2
+    requires: [WILD_COMBAT_1]
+    icon: BONE
+    effect: "roar-cooldown:0.15,ally-str:1"
+  WILD_UTIL_1:
+    race: WILD_SHAMAN
+    branch: UTILITY
+    name: "Summon Beast"
+    description: "+50% companion duration and strength; can resummon once per 30s."
+    cost: 2
+    requires: []
+    icon: WOLF_SPAWN_EGG
+    effect: "summon-duration:0.50,summon-strength:1"
+  WILD_UTIL_2:
+    race: WILD_SHAMAN
+    branch: UTILITY
+    name: "Nature's Call"
+    description: "+10% crop growth radius and +20% animal drop luck when near forests."
+    cost: 2
+    requires: [WILD_UTIL_1]
+    icon: OAK_SAPLING
+    effect: "crop-radius:1.10,animal-luck:0.20"
+  WILD_PASSIVE_1:
+    race: WILD_SHAMAN
+    branch: PASSIVE
+    name: "Bestial Bond"
+    description: "+2 companion armor points; companion can resummon with 20s less cooldown."
+    cost: 2
+    requires: []
+    icon: WOLF_SPAWN_EGG
+    effect: "companion-armor:2,companion-cooldown:0.20"
+  WILD_PASSIVE_2:
+    race: WILD_SHAMAN
+    branch: PASSIVE
+    name: "Nature's Call"
+    description: "Forest biomes grant +1 Spirit per minute; exploration XP +25% in forests."
+    cost: 3
+    requires: [WILD_PASSIVE_1]
+    icon: OAK_LEAVES
+    effect: "forest-spirit:1,forest-xp:0.25"

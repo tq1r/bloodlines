@@ -1,0 +1,353 @@
+# ============================================================
+#  Bloodlines — races.yml
+#  The 5 classic fantasy races. All numbers are tunable.
+#  Resource display: ActionBar (config.yml) with a progress bar.
+# ============================================================
+
+races:
+  HIGH_ELF:
+    display-name: "<green>High Elf</green>"
+    title: "Sylvan Arcanist"
+    description: "Masters of moonlight and wind. Fragile, but untouchable at range."
+    resource:
+      type: ASTRAL_MANA
+      display-name: "Astral Mana"
+      max: 100.0
+      regen-per-second: 2.0
+      # Bonus regen while under open sky at night (moonlight).
+      moonlight-bonus: 3.0
+    passives:
+      - id: KEEN_SIGHT
+        name: "Keen Sight"
+        description: "Night Vision + bonus bow/crossbow velocity and accuracy."
+      - id: NATURES_GRACE
+        name: "Nature's Grace"
+        description: "Permanent Speed I + no fall damage on leaves/grass."
+    debuff:
+      id: FRAIL_CONSTITUTION
+      name: "Frail Constitution"
+      description: "-4.0 max HP (-2 hearts) and +15% axe/blunt damage taken."
+    abilities:
+      primary:
+        id: GALE_STEP
+        name: "Gale Step"
+        description: "Short directional blink leaving wind particles + brief Slow Falling."
+        cost: 25.0
+        cooldown-seconds: 8
+      secondary:
+        id: STARFALL_VOLLEY
+        name: "Starfall Volley"
+        description: "Next arrow rains 5 arcane arrows in an AoE."
+        cost: 40.0
+        cooldown-seconds: 20
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - MOONWEAVE_BOW
+      - SYLVAN_MITHRIL_HELMET
+      - SYLVAN_MITHRIL_CHESTPLATE
+      - SYLVAN_MITHRIL_LEGGINGS
+      - SYLVAN_MITHRIL_BOOTS
+
+  MOUNTAIN_DWARF:
+    display-name: "<gold>Mountain Dwarf</gold>"
+    title: "Runesmith"
+    description: "Stoneborn smiths of the deep. Slow in water, unstoppable on land."
+    resource:
+      type: FORGE_HEAT
+      display-name: "Forge Heat"
+      max: 100.0
+      regen-per-second: 0.0
+      # Heat builds while mining ores / smelting / fighting (see listeners).
+      decay-per-second: 1.0
+    passives:
+      - id: STONEBORN
+        name: "Stoneborn"
+        description: "Permanent Haste I (II at level 25+) + 25% bonus ore drops."
+      - id: IRON_LIVER
+        name: "Iron Liver & Stout Frame"
+        description: "Immune to Poison/Nausea + 30% knockback resistance."
+    debuff:
+      id: HEAVY_BONES
+      name: "Heavy Bones"
+      description: "Sinks faster in water, -20% swim speed, Elytra ineffective until Ascension."
+    abilities:
+      primary:
+        id: SEISMIC_SLAM
+        name: "Seismic Slam"
+        description: "AoE shockwave launching nearby entities and cracking armor."
+        cost: 30.0
+        cooldown-seconds: 12
+      secondary:
+        id: RUNIC_OVERDRIVE
+        name: "Runic Overdrive"
+        description: "Max tool efficiency + auto-smelts mined blocks for 20s."
+        cost: 45.0
+        cooldown-seconds: 30
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - EARTHBREAKER_WARHAMMER
+      - RUNED_GROMRIL_HELMET
+      - RUNED_GROMRIL_CHESTPLATE
+      - RUNED_GROMRIL_LEGGINGS
+      - RUNED_GROMRIL_BOOTS
+
+  BLOOD_ORC:
+    display-name: "<red>Blood Orc</red>"
+    title: "Warlord"
+    description: "Born for the melee. Rage fuels power — but arcane arts burn them."
+    resource:
+      type: BLOODLUST
+      display-name: "Bloodlust"
+      max: 100.0
+      regen-per-second: 0.0
+      decay-per-second: 2.0
+    passives:
+      - id: ADRENALINE_RUSH
+        name: "Adrenaline Rush"
+        description: "Melee damage scales up as missing HP increases (up to +35%)."
+      - id: CARNIVORE
+        name: "Carnivore"
+        description: "Meat gives bonus saturation + brief Strength. Veggies/bread give half nutrition."
+    debuff:
+      id: ARCANE_SUSCEPTIBILITY
+      name: "Arcane Susceptibility"
+      description: "+25% magic/potion/dragon-breath damage taken; enchanting costs +50% XP levels."
+    abilities:
+      primary:
+        id: BLOOD_ROAR
+        name: "Blood Roar"
+        description: "AoE fear/weakness to enemies + Resistance I & Speed II to you and nearby allies."
+        cost: 35.0
+        cooldown-seconds: 15
+      secondary:
+        id: EXECUTIONERS_LEAP
+        name: "Executioner's Leap"
+        description: "Targeted lunge dealing bonus true damage to targets below 35% HP."
+        cost: 50.0
+        cooldown-seconds: 25
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - GOREHOWL_CLEAVER
+      - JAGGED_BONEPLATE_HELMET
+      - JAGGED_BONEPLATE_CHESTPLATE
+      - JAGGED_BONEPLATE_LEGGINGS
+      - JAGGED_BONEPLATE_BOOTS
+
+  UNDEAD:
+    display-name: "<gray>Undead</gray>"
+    title: "Crypt Lord"
+    description: "Deathless hunters who feast on souls. The sun is their only enemy."
+    resource:
+      type: SOUL_ESSENCE
+      display-name: "Soul Essence"
+      max: 100.0
+      regen-per-second: 0.0
+      decay-per-second: 0.5
+    passives:
+      - id: GRAVE_BORN
+        name: "Graveborn"
+        description: "Hostile undead ignore you unless provoked. Immune to Wither, Poison, drowning."
+      - id: NOCTURNAL_PREDATOR
+        name: "Nocturnal Predator"
+        description: "Strength I + Regeneration I at night or light level < 7."
+    debuff:
+      id: CURSE_OF_THE_SUN
+      name: "Curse of the Sun"
+      description: "Burns in direct sunlight + Weakness I unless wearing a helmet or Shadow Cloak."
+    abilities:
+      primary:
+        id: RAISE_THRALLS
+        name: "Raise Thralls"
+        description: "Summons 2-3 allied spectral minions that fight for 30s."
+        cost: 40.0
+        cooldown-seconds: 25
+      secondary:
+        id: SOUL_SIPHON
+        name: "Soul Siphon"
+        description: "Tether beam draining HP from the target to heal you."
+        cost: 30.0
+        cooldown-seconds: 12
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - SOULREAPER_SCYTHE
+      - NECROTIC_SHROUD_HELMET
+      - NECROTIC_SHROUD_CHESTPLATE
+      - NECROTIC_SHROUD_LEGGINGS
+      - NECROTIC_SHROUD_BOOTS
+
+  DRAGONBORN:
+    display-name: "<gradient:#f97316:#dc2626>Dragonborn</gradient>"
+    title: "Draconic Scion"
+    description: "Heirs of the wyrms. Fire flows in their veins; cold is their bane."
+    resource:
+      type: DRACONIC_FURY
+      display-name: "Draconic Fury"
+      max: 100.0
+      regen-per-second: 1.5
+      # Bonus regen near lava/fire or at high altitude.
+      altitude-bonus: 1.0
+      lava-bonus: 2.0
+    passives:
+      - id: DRAGON_SCALES
+        name: "Dragon Scales"
+        description: "+4 natural armor points without a chestplate + 75% fire/lava resistance."
+      - id: WINGED_MOMENTUM
+        name: "Winged Momentum"
+        description: "Reduced fall damage + boosted Elytra firework efficiency."
+    debuff:
+      id: COLD_BLOODED
+      name: "Cold-Blooded Lethargy"
+      description: "Slowness I + Mining Fatigue I in snow/freezing biomes; +25% freezing/trident damage taken."
+    abilities:
+      primary:
+        id: DRAGONS_BREATH
+        name: "Dragon's Breath"
+        description: "Cone of lingering dragon fire igniting and damaging enemies."
+        cost: 35.0
+        cooldown-seconds: 15
+      secondary:
+        id: SKYWARD_LAUNCH
+        name: "Skyward Launch"
+        description: "Launches you high into the air with an explosive fiery shockwave."
+        cost: 45.0
+        cooldown-seconds: 20
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - WYRMFIRE_GREATSWORD
+      - DRAGONSCALE_HELMET
+      - DRAGONSCALE_CHESTPLATE
+      - DRAGONSCALE_LEGGINGS
+      - DRAGONSCALE_BOOTS
+
+# Catalyst items: right-clicking the race's catalyst while holding it casts
+# the primary ability (Bedrock-friendly alternative to sneak+swap).
+catalysts:
+  HIGH_ELF: NETHER_STAR
+  MOUNTAIN_DWARF: NETHER_STAR
+  BLOOD_ORC: NETHER_STAR
+  UNDEAD: NETHER_STAR
+  DRAGONBORN: NETHER_STAR
+  SHADOW_STALKER: NETHER_STAR
+  LIGHT_BEARER: NETHER_STAR
+  WILD_SHAMAN: NETHER_STAR
+
+# DESIGN RULE: Catalyst = primary ability mechanism. Right-click with catalyst = cast Primary.
+# Sneak + right-click (with catalyst) = cast Secondary. No swap-hand / double-sneak.
+# No ally-buffing mechanics — all effects are self-target or enemy-target only.
+
+  SHADOW_STALKER:
+    display: "Shadow Stalker"
+    title: "Void Assassin"
+    resource:
+      name: "Shadow Essence"
+      description: "Harvested from stealth kills in darkness and poison damage dealt. Regenerates slowly in shaded biomes."
+      color: "#3a0ca3"
+    passives:
+      - id: UMBRAL_VEIL
+        name: "Umbral Veil"
+        description: "Near-invisible when sneaking below light level 8 (+Speed I in darkness)."
+      - id: POISON_EDGE
+        name: "Poison Edge"
+        description: "Melee/blade hits apply Poison I for 6 seconds."
+    debuff:
+      id: LIGHT_BURNED
+      name: "Light Burned"
+      description: "Takes +20% damage in direct sunlight or fire; -2 max hearts (capped)."
+    abilities:
+      primary:
+        id: PHANTOM_STRIKE
+        name: "Phantom Strike"
+        description: "Teleport up to 4 blocks behind a target; deals bonus damage to unaware targets and applies Blindness for 3s."
+        cost: 30.0
+        cooldown-seconds: 12
+      secondary:
+        id: SHADOW_CLOAK
+        name: "Shadow Cloak"
+        description: "Become invisible for 10s with Speed II, no fall damage, and a brief Slow-Falling effect on termination."
+        cost: 40.0
+        cooldown-seconds: 25
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - SHADOWFANG_DAGGER
+      - NIGHTSHROUD_CHESTPLATE
+      - NIGHTSHROUD_LEGGINGS
+      - NIGHTSHROUD_BOOTS
+
+  LIGHT_BEARER:
+    display: "Light Bearer"
+    title: "Holy Paladin"
+    resource:
+      name: "Divine Light"
+      description: "Regenerates faster in sunlight, near holy structures, and when healing allies. Decays in deep darkness."
+      color: "#ffd60a"
+    passives:
+      - id: BLESSED_AURA
+        name: "Blessed Aura"
+        description: "Self gains Regeneration I and Resistance I when within 6 blocks of undead; nearby undead take light damage (no ally buffs — custom mechanism)."
+      - id: HOLY_STRIKE
+        name: "Holy Strike"
+        description: "+25% damage vs undead and hostile mobs; healing on undead kill (2 hearts)."
+    debuff:
+      id: FAITH_BOUND
+      name: "Faith Bound"
+      description: "Cannot deal damage to allies; takes +15% magic/dark damage. Driving/using evil enchantments costs double."
+    abilities:
+      primary:
+        id: HOLY_WAVE
+        name: "Holy Wave"
+        description: "AoE heal allies (4 hearts) + damage undead (+50%) + Speed I for 10s in a 7-block radius."
+        cost: 35.0
+        cooldown-seconds: 15
+      secondary:
+        id: DIVINE_SHIELD
+        name: "Divine Shield"
+        description: "Absorb 10 hearts of damage for 15s and reflect 50% of melee hits back to attackers."
+        cost: 45.0
+        cooldown-seconds: 22
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - DAWNBLAZE_SWORD
+      - AEGIS_PLATE
+      - AEGIS_HELMET
+      - AEGIS_LEGGINGS
+      - AEGIS_BOOTS
+
+  WILD_SHAMAN:
+    display: "Wild Shaman"
+    title: "Primal Caller"
+    resource:
+      name: "Primal Spirit"
+      description: "Builds from killing animals, exploring forests (y>60), and bow kills. Used to summon and empower beasts."
+      color: "#2a9d8f"
+    passives:
+      - id: BESTIAL_BOND
+        name: "Bestial Bond"
+        description: "Summons a Wolf companion that fights for you; resummon every 60s. Companion strength scales with level."
+      - id: NATURES_CALL
+        name: "Nature's Call"
+        description: "+20% loot from animal/plant drops; crops grow 25% faster within 8 blocks."
+    debuff:
+      id: WILD_FURY
+      name: "Wild Fury"
+      description: "5% chance to attack the nearest entity when hurt; crafting and tool-use speed reduced by 30%."
+    abilities:
+      primary:
+        id: SUMMON_BEAST
+        name: "Summon Beast"
+        description: "Summon a temporary Bear that tanks damage for 30s, deals melee AoE, and grants allies Strength I."
+        cost: 32.0
+        cooldown-seconds: 18
+      secondary:
+        id: PRIMAL_ROAR
+        name: "Primal Roar"
+        description: "AoE fear to enemies (4s) + Strength II to allies + Regeneration I to self in 10-block radius."
+        cost: 40.0
+        cooldown-seconds: 20
+    catalyst-material: NETHER_STAR
+    exclusive-gear:
+      - SPIRITBONE_STAFF
+      - HIDE_CLOAK
+      - WILDCALLER_HELMET
+      - WILDCALLER_CHESTPLATE
+      - WILDCALLER_LEGGINGS
+      - WILDCALLER_BOOTS

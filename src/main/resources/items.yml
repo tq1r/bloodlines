@@ -1,0 +1,515 @@
+# ============================================================
+#  Bloodlines — items.yml
+#  Every race-exclusive weapon/armor + endgame currencies/relics.
+#  custom-model-data (int) and item-model (namespaced key) are the hooks
+#  for Java resource packs AND Geyser custom-item mappings (Bedrock).
+#  See README "Custom models (Java + Bedrock/Geyser)" for setup.
+# ============================================================
+
+items:
+  # ---------------- HIGH ELF ----------------
+  MOONWEAVE_BOW:
+    material: BOW
+    name: "<aqua>Moonweave Bow</aqua>"
+    lore:
+      - "<gray>Carved from moonlit yew.</gray>"
+      - "<gray>+15% arrow velocity, arrows glow.</gray>"
+      - "<dark_gray>High Elf exclusive</dark_gray>"
+    custom-model-data: 1001
+    item-model: "bloodlines:moonweave_bow"
+    enchantments:
+      POWER: 5
+      INFINITY: 1
+    race: HIGH_ELF
+
+  SYLVAN_MITHRIL_HELMET:
+    material: DIAMOND_HELMET
+    name: "<aqua>Sylvan Mithril Helm</aqua>"
+    lore:
+      - "<gray>Light as a leaf. +Movement speed, +Mana regen.</gray>"
+      - "<dark_gray>High Elf exclusive</dark_gray>"
+    custom-model-data: 1101
+    item-model: "bloodlines:sylvan_mithril_helmet"
+    equippable: HEAD
+    race: HIGH_ELF
+  SYLVAN_MITHRIL_CHESTPLATE:
+    material: DIAMOND_CHESTPLATE
+    name: "<aqua>Sylvan Mithril Cuirass</aqua>"
+    lore:
+      - "<gray>Light as a leaf. +Movement speed, +Mana regen.</gray>"
+      - "<dark_gray>High Elf exclusive</dark_gray>"
+    custom-model-data: 1102
+    item-model: "bloodlines:sylvan_mithril_chestplate"
+    equippable: CHEST
+    race: HIGH_ELF
+  SYLVAN_MITHRIL_LEGGINGS:
+    material: DIAMOND_LEGGINGS
+    name: "<aqua>Sylvan Mithril Greaves</aqua>"
+    lore:
+      - "<gray>Light as a leaf. +Movement speed, +Mana regen.</gray>"
+      - "<dark_gray>High Elf exclusive</dark_gray>"
+    custom-model-data: 1103
+    item-model: "bloodlines:sylvan_mithril_leggings"
+    equippable: LEGS
+    race: HIGH_ELF
+  SYLVAN_MITHRIL_BOOTS:
+    material: DIAMOND_BOOTS
+    name: "<aqua>Sylvan Mithril Boots</aqua>"
+    lore:
+      - "<gray>Light as a leaf. +Movement speed, +Mana regen.</gray>"
+      - "<dark_gray>High Elf exclusive</dark_gray>"
+    custom-model-data: 1104
+    item-model: "bloodlines:sylvan_mithril_boots"
+    equippable: FEET
+    race: HIGH_ELF
+
+  # ---------------- MOUNTAIN DWARF ----------------
+  EARTHBREAKER_WARHAMMER:
+    material: NETHERITE_AXE
+    name: "<gold>Earthbreaker Warhammer</gold>"
+    lore:
+      - "<gray>3x3 mining toggle (sneak + mine). Heavy stun on hit.</gray>"
+      - "<dark_gray>Mountain Dwarf exclusive</dark_gray>"
+    custom-model-data: 2001
+    item-model: "bloodlines:earthbreaker_warhammer"
+    enchantments:
+      EFFICIENCY: 5
+      UNBREAKING: 3
+    race: MOUNTAIN_DWARF
+
+  RUNED_GROMRIL_HELMET:
+    material: NETHERITE_HELMET
+    name: "<gold>Runed Gromril Helm</gold>"
+    lore:
+      - "<gray>High armor toughness. Forged in the deep.</gray>"
+      - "<dark_gray>Mountain Dwarf exclusive</dark_gray>"
+    custom-model-data: 2101
+    item-model: "bloodlines:runed_gromril_helmet"
+    equippable: HEAD
+    race: MOUNTAIN_DWARF
+  RUNED_GROMRIL_CHESTPLATE:
+    material: NETHERITE_CHESTPLATE
+    name: "<gold>Runed Gromril Cuirass</gold>"
+    lore:
+      - "<gray>High armor toughness. Forged in the deep.</gray>"
+      - "<dark_gray>Mountain Dwarf exclusive</dark_gray>"
+    custom-model-data: 2102
+    item-model: "bloodlines:runed_gromril_chestplate"
+    equippable: CHEST
+    race: MOUNTAIN_DWARF
+  RUNED_GROMRIL_LEGGINGS:
+    material: NETHERITE_LEGGINGS
+    name: "<gold>Runed Gromril Greaves</gold>"
+    lore:
+      - "<gray>High armor toughness. Forged in the deep.</gray>"
+      - "<dark_gray>Mountain Dwarf exclusive</dark_gray>"
+    custom-model-data: 2103
+    item-model: "bloodlines:runed_gromril_leggings"
+    equippable: LEGS
+    race: MOUNTAIN_DWARF
+  RUNED_GROMRIL_BOOTS:
+    material: NETHERITE_BOOTS
+    name: "<gold>Runed Gromril Boots</gold>"
+    lore:
+      - "<gray>High armor toughness. Forged in the deep.</gray>"
+      - "<dark_gray>Mountain Dwarf exclusive</dark_gray>"
+    custom-model-data: 2104
+    item-model: "bloodlines:runed_gromril_boots"
+    equippable: FEET
+    race: MOUNTAIN_DWARF
+
+  # ---------------- BLOOD ORC ----------------
+  GOREHOWL_CLEAVER:
+    material: NETHERITE_SWORD
+    name: "<red>Gorehowl Cleaver</red>"
+    lore:
+      - "<gray>Inflicts bleeding (damage over time).</gray>"
+      - "<dark_gray>Blood Orc exclusive</dark_gray>"
+    custom-model-data: 3001
+    item-model: "bloodlines:gorehowl_cleaver"
+    enchantments:
+      SHARPNESS: 5
+      FIRE_ASPECT: 1
+    race: BLOOD_ORC
+
+  JAGGED_BONEPLATE_HELMET:
+    material: NETHERITE_HELMET
+    name: "<red>Jagged Boneplate Helm</red>"
+    lore:
+      - "<gray>Thorns + generates Bloodlust when hit.</gray>"
+      - "<dark_gray>Blood Orc exclusive</dark_gray>"
+    custom-model-data: 3101
+    item-model: "bloodlines:jagged_boneplate_helmet"
+    equippable: HEAD
+    race: BLOOD_ORC
+  JAGGED_BONEPLATE_CHESTPLATE:
+    material: NETHERITE_CHESTPLATE
+    name: "<red>Jagged Boneplate Cuirass</red>"
+    lore:
+      - "<gray>Thorns + generates Bloodlust when hit.</gray>"
+      - "<dark_gray>Blood Orc exclusive</dark_gray>"
+    custom-model-data: 3102
+    item-model: "bloodlines:jagged_boneplate_chestplate"
+    equippable: CHEST
+    race: BLOOD_ORC
+  JAGGED_BONEPLATE_LEGGINGS:
+    material: NETHERITE_LEGGINGS
+    name: "<red>Jagged Boneplate Greaves</red>"
+    lore:
+      - "<gray>Thorns + generates Bloodlust when hit.</gray>"
+      - "<dark_gray>Blood Orc exclusive</dark_gray>"
+    custom-model-data: 3103
+    item-model: "bloodlines:jagged_boneplate_leggings"
+    equippable: LEGS
+    race: BLOOD_ORC
+  JAGGED_BONEPLATE_BOOTS:
+    material: NETHERITE_BOOTS
+    name: "<red>Jagged Boneplate Boots</red>"
+    lore:
+      - "<gray>Thorns + generates Bloodlust when hit.</gray>"
+      - "<dark_gray>Blood Orc exclusive</dark_gray>"
+    custom-model-data: 3104
+    item-model: "bloodlines:jagged_boneplate_boots"
+    equippable: FEET
+    race: BLOOD_ORC
+
+  # ---------------- UNDEAD ----------------
+  SOULREAPER_SCYTHE:
+    material: NETHERITE_SWORD
+    name: "<gray>Soulreaper Scythe</gray>"
+    lore:
+      - "<gray>Sweeping lifesteal attack.</gray>"
+      - "<dark_gray>Undead exclusive</dark_gray>"
+    custom-model-data: 4001
+    item-model: "bloodlines:soulreaper_scythe"
+    enchantments:
+      SHARPNESS: 5
+      SWEEPING_EDGE: 3
+    race: UNDEAD
+
+  NECROTIC_SHROUD_HELMET:
+    material: NETHERITE_HELMET
+    name: "<gray>Necrotic Shroud Helm</gray>"
+    lore:
+      - "<gray>Grants sun immunity + soul capacity.</gray>"
+      - "<dark_gray>Undead exclusive</dark_gray>"
+    custom-model-data: 4101
+    item-model: "bloodlines:necrotic_shroud_helmet"
+    equippable: HEAD
+    race: UNDEAD
+  NECROTIC_SHROUD_CHESTPLATE:
+    material: NETHERITE_CHESTPLATE
+    name: "<gray>Necrotic Shroud Cuirass</gray>"
+    lore:
+      - "<gray>Grants sun immunity + soul capacity.</gray>"
+      - "<dark_gray>Undead exclusive</dark_gray>"
+    custom-model-data: 4102
+    item-model: "bloodlines:necrotic_shroud_chestplate"
+    equippable: CHEST
+    race: UNDEAD
+  NECROTIC_SHROUD_LEGGINGS:
+    material: NETHERITE_LEGGINGS
+    name: "<gray>Necrotic Shroud Greaves</gray>"
+    lore:
+      - "<gray>Grants sun immunity + soul capacity.</gray>"
+      - "<dark_gray>Undead exclusive</dark_gray>"
+    custom-model-data: 4103
+    item-model: "bloodlines:necrotic_shroud_leggings"
+    equippable: LEGS
+    race: UNDEAD
+  NECROTIC_SHROUD_BOOTS:
+    material: NETHERITE_BOOTS
+    name: "<gray>Necrotic Shroud Boots</gray>"
+    lore:
+      - "<gray>Grants sun immunity + soul capacity.</gray>"
+      - "<dark_gray>Undead exclusive</dark_gray>"
+    custom-model-data: 4104
+    item-model: "bloodlines:necrotic_shroud_boots"
+    equippable: FEET
+    race: UNDEAD
+
+  # ---------------- DRAGONBORN ----------------
+  WYRMFIRE_GREATSWORD:
+    material: NETHERITE_SWORD
+    name: "<gradient:#f97316:#dc2626>Wyrmfire Greatsword</gradient>"
+    lore:
+      - "<gray>Built-in Fire Aspect + explosive cleave.</gray>"
+      - "<dark_gray>Dragonborn exclusive</dark_gray>"
+    custom-model-data: 5001
+    item-model: "bloodlines:wyrmfire_greatsword"
+    enchantments:
+      SHARPNESS: 5
+      FIRE_ASPECT: 2
+    race: DRAGONBORN
+
+  DRAGONSCALE_HELMET:
+    material: NETHERITE_HELMET
+    name: "<gradient:#f97316:#dc2626>Dragonscale Helm</gradient>"
+    lore:
+      - "<gray>Full fire immunity + breath amplification.</gray>"
+      - "<dark_gray>Dragonborn exclusive</dark_gray>"
+    custom-model-data: 5101
+    item-model: "bloodlines:dragonscale_helmet"
+    equippable: HEAD
+    race: DRAGONBORN
+  DRAGONSCALE_CHESTPLATE:
+    material: NETHERITE_CHESTPLATE
+    name: "<gradient:#f97316:#dc2626>Dragonscale Cuirass</gradient>"
+    lore:
+      - "<gray>Full fire immunity + breath amplification.</gray>"
+      - "<dark_gray>Dragonborn exclusive</dark_gray>"
+    custom-model-data: 5102
+    item-model: "bloodlines:dragonscale_chestplate"
+    equippable: CHEST
+    race: DRAGONBORN
+  DRAGONSCALE_LEGGINGS:
+    material: NETHERITE_LEGGINGS
+    name: "<gradient:#f97316:#dc2626>Dragonscale Greaves</gradient>"
+    lore:
+      - "<gray>Full fire immunity + breath amplification.</gray>"
+      - "<dark_gray>Dragonborn exclusive</dark_gray>"
+    custom-model-data: 5103
+    item-model: "bloodlines:dragonscale_leggings"
+    equippable: LEGS
+    race: DRAGONBORN
+  DRAGONSCALE_BOOTS:
+    material: NETHERITE_BOOTS
+    name: "<gradient:#f97316:#dc2626>Dragonscale Boots</gradient>"
+    lore:
+      - "<gray>Full fire immunity + breath amplification.</gray>"
+      - "<dark_gray>Dragonborn exclusive</dark_gray>"
+    custom-model-data: 5104
+    item-model: "bloodlines:dragonscale_boots"
+    equippable: FEET
+    race: DRAGONBORN
+
+  # ---------------- ENDGAME CURRENCIES / RELICS ----------------
+  ESSENCE_CORE:
+    material: NETHER_STAR
+    name: "<gold>Essence Core</gold>"
+    lore:
+      - "<gray>Dropped by Mythic World Bosses. Used for Ascension.</gray>"
+    custom-model-data: 9001
+    item-model: "bloodlines:essence_core"
+  ASTRAL_SHARD:
+    material: AMETHYST_SHARD
+    name: "<light_purple>Astral Shard</light_purple>"
+    lore:
+      - "<gray>Rift and boss loot. Used in the Forge.</gray>"
+    custom-model-data: 9002
+    item-model: "bloodlines:astral_shard"
+  BOSS_ESSENCE:
+    material: DRAGON_BREATH
+    name: "<red>Boss Essence</red>"
+    lore:
+      - "<gray>Condensed boss power. Used in the Forge.</gray>"
+    custom-model-data: 9003
+    item-model: "bloodlines:boss_essence"
+  RELIC_FRAGMENT:
+    material: ECHO_SHARD
+    name: "<aqua>Relic Fragment</aqua>"
+    lore:
+      - "<gray>Earned from quests. Craft into relics.</gray>"
+    custom-model-data: 9004
+    item-model: "bloodlines:relic_fragment"
+  SKILL_SHARD:
+    material: EXPERIENCE_BOTTLE
+    name: "<green>Skill Shard</green>"
+    lore:
+      - "<gray>Earned from quests. Spend in /race skills.</gray>"
+    custom-model-data: 9005
+    item-model: "bloodlines:skill_shard"
+  RELIC_RIFT_TALISMAN:
+    material: COMPASS
+    name: "<light_purple>Rift Talisman</light_purple>"
+    lore:
+      - "<gray>Hold in offhand: teleport to active rifts.</gray>"
+      - "<gray>Right-click to teleport (30s cooldown).</gray>"
+    custom-model-data: 9101
+    item-model: "bloodlines:relic_rift_talisman"
+  RELIC_AEGIS:
+    material: TOTEM_OF_UNDYING
+    name: "<gold>Aegis of Defiance</gold>"
+    lore:
+      - "<gray>Hold in offhand: survive one lethal hit (5 min cooldown).</gray>"
+    custom-model-data: 9102
+    item-model: "bloodlines:relic_aegis"
+  RELIC_AURA_STONE:
+    material: BEACON
+    name: "<aqua>Aura Stone</aqua>"
+    lore:
+      - "<gray>Hold in inventory: AoE aura buffs nearby allies.</gray>"
+    custom-model-data: 9103
+    item-model: "bloodlines:relic_aura_stone"
+  SHADOW_CLOAK:
+    material: BLACK_WOOL
+    name: "<gray>Shadow Cloak</gray>"
+    lore:
+      - "<gray>Wear as chestplate: Undead sun immunity.</gray>"
+    custom-model-data: 9201
+    item-model: "bloodlines:shadow_cloak"
+    equippable: CHEST
+  SHADE_UMBRELLA:
+    material: BLACK_BANNER
+    name: "<gray>Shade Umbrella</gray>"
+    lore:
+      - "<gray>Hold in offhand: Undead sun immunity.</gray>"
+    custom-model-data: 9202
+    item-model: "bloodlines:shade_umbrella"
+
+  # === SHADOW STALKER GEAR ===
+  SHADOWFANG_DAGGER:
+    material: NETHERITE_SWORD
+    name: "<gradient:#3a0ca3:#9000ff>Shadowfang Dagger</gradient>"
+    lore:
+      - "<gray>Poison Edge + Phantom Strike affinity.</gray>"
+      - "<dark_gray>Shadow Stalker exclusive</dark_gray>"
+    custom-model-data: 9001
+    item-model: "bloodlines:shadowfang_dagger"
+    race: SHADOW_STALKER
+    enchantments:
+      Sharpness: 5
+      Looting: 3
+    equippable: HAND
+  NIGHTSHROUD_HELMET:
+    material: DIAMOND_HELMET
+    name: "<gradient:#3a0ca3:#9000ff>Nightshroud Helm</gradient>"
+    lore:
+      - "<gray>Umbral Veil support.</gray>"
+    custom-model-data: 9100
+    item-model: "bloodlines:nightshroud_helmet"
+    race: SHADOW_STALKER
+    enchantments:
+      Protection: 4
+      Respiration: 3
+    equippable: HEAD
+  NIGHTSHROUD_CHESTPLATE:
+    material: DIAMOND_CHESTPLATE
+    name: "<gradient:#3a0ca3:#9000ff>Nightshroud Chestplate</gradient>"
+    lore:
+      - "<gray>Shadow resistance + stealth boost.</gray>"
+    custom-model-data: 9101
+    item-model: "bloodlines:nightshroud_chestplate"
+    race: SHADOW_STALKER
+    enchantments:
+      Protection: 5
+      Thorns: 3
+    equippable: CHEST
+  NIGHTSHROUD_LEGGINGS:
+    material: DIAMOND_LEGGINGS
+    name: "<gradient:#3a0ca3:#9000ff>Nightshroud Leggings</gradient>"
+    custom-model-data: 9102
+    item-model: "bloodlines:nightshroud_leggings"
+    race: SHADOW_STALKER
+    enchantments: {Protection: 4}
+    equippable: LEGS
+  NIGHTSHROUD_BOOTS:
+    material: DIAMOND_BOOTS
+    name: "<gradient:#3a0ca3:#9000ff>Nightshroud Boots</gradient>"
+    custom-model-data: 9103
+    item-model: "bloodlines:nightshroud_boots"
+    race: SHADOW_STALKER
+    enchantments: {Protection: 4, FeatherFalling: 4}
+    equippable: FEET
+
+  # === LIGHT BEARER GEAR ===
+  DAWNBLAZE_SWORD:
+    material: NETHERITE_SWORD
+    name: "<gradient:#ffd60a:#ff8c00>Dawnblaze Sword</gradient>"
+    lore:
+      - "<gray>Holy Strike + Divine Smite.</gray>"
+      - "<dark_gray>Light Bearer exclusive</dark_gray>"
+    custom-model-data: 9201
+    item-model: "bloodlines:dawnblaze_sword"
+    race: LIGHT_BEARER
+    enchantments:
+      Sharpness: 5
+      Smite: 5
+      Knockback: 2
+    equippable: HAND
+  AEGIS_HELMET:
+    material: GOLDEN_HELMET
+    name: "<gradient:#ffd60a:#ff8c00>Aegis Helm</gradient>"
+    custom-model-data: 9200
+    item-model: "bloodlines:aegis_helmet"
+    race: LIGHT_BEARER
+    enchantments: {Protection: 5, Unbreaking: 3}
+    equippable: HEAD
+  AEGIS_PLATE:
+    material: GOLDEN_CHESTPLATE
+    name: "<gradient:#ffd60a:#ff8c00>Aegis Plate</gradient>"
+    custom-model-data: 9202
+    item-model: "bloodlines:aegis_plate"
+    race: LIGHT_BEARER
+    enchantments:
+      Protection: 5
+      Thorns: 2
+    equippable: CHEST
+  AEGIS_LEGGINGS:
+    material: GOLDEN_LEGGINGS
+    name: "<gradient:#ffd60a:#ff8c00>Aegis Leggings</gradient>"
+    custom-model-data: 9203
+    item-model: "bloodlines:aegis_leggings"
+    race: LIGHT_BEARER
+    enchantments: {Protection: 4, Unbreaking: 3}
+    equippable: LEGS
+  AEGIS_BOOTS:
+    material: GOLDEN_BOOTS
+    name: "<gradient:#ffd60a:#ff8c00>Aegis Boots</gradient>"
+    custom-model-data: 9204
+    item-model: "bloodlines:aegis_boots"
+    race: LIGHT_BEARER
+    enchantments: {Protection: 4, FeatherFalling: 3}
+    equippable: FEET
+
+  # === WILD SHAMAN GEAR ===
+  SPIRITBONE_STAFF:
+    material: NETHERITE_SWORD
+    name: "<gradient:#2a9d8f:#4ecdc4>Spiritbone Staff</gradient>"
+    lore:
+      - "<gray>Summon Beast + Primal Roar.</gray>"
+      - "<dark_gray>Wild Shaman exclusive</dark_gray>"
+    custom-model-data: 9301
+    item-model: "bloodlines:spiritbone_staff"
+    race: WILD_SHAMAN
+    enchantments:
+      Power: 5
+      Knockback: 1
+    equippable: HAND
+  WILDCALLER_HELMET:
+    material: LEATHER_HELMET
+    name: "<gradient:#2a9d8f:#4ecdc4>Wildcaller Helm</gradient>"
+    custom-model-data: 9300
+    item-model: "bloodlines:wildcaller_helmet"
+    race: WILD_SHAMAN
+    enchantments: {Protection: 3, Unbreaking: 2}
+    equippable: HEAD
+  HIDE_CLOAK:
+    material: LEATHER_CHESTPLATE
+    name: "<gradient:#2a9d8f:#4ecdc4>Hide Cloak</gradient>"
+    lore:
+      - "<gray>Bestial Bond + Nature's Call.</gray>"
+    custom-model-data: 9302
+    item-model: "bloodlines:hide_cloak"
+    race: WILD_SHAMAN
+    enchantments:
+      Protection: 3
+      Thorns: 2
+      Unbreaking: 3
+    equippable: CHEST
+  WILDCALLER_LEGGINGS:
+    material: LEATHER_LEGGINGS
+    name: "<gradient:#2a9d8f:#4ecdc4>Wildcaller Leggings</gradient>"
+    custom-model-data: 9304
+    item-model: "bloodlines:wildcaller_leggings"
+    race: WILD_SHAMAN
+    enchantments: {Protection: 3, Unbreaking: 2}
+    equippable: LEGS
+  WILDCALLER_BOOTS:
+    material: LEATHER_BOOTS
+    name: "<gradient:#2a9d8f:#4ecdc4>Wildcaller Boots</gradient>"
+    custom-model-data: 9305
+    item-model: "bloodlines:wildcaller_boots"
+    race: WILD_SHAMAN
+    enchantments: {Protection: 3, FeatherFalling: 3}
+    equippable: FEET

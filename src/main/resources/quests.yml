@@ -1,0 +1,316 @@
+# ============================================================
+#  Bloodlines — quests.yml
+#  Story Milestones (Chapters I-V) + rotating Daily Contracts.
+#  Objective types: KILL, MINE, SMELT, FLY, EXPLORE, CRAFT, FISH, PVP_WIN,
+#  BOSS_KILL, RIFT_CLEAR, BEACON_WIN, BREW, ENCHANT, TRADE.
+# ============================================================
+
+chapters:
+  CHAPTER_1:
+    name: "Chapter I — Overworld Mastery"
+    description: "Prove your bloodline in the overworld."
+    quests:
+      - id: STORY_1_1
+        race: ANY
+        name: "First Blood"
+        description: "Slay 25 hostile mobs."
+        objective: KILL
+        target: 25
+        xp: 150
+        shards: 1
+        fragments: 0
+      - id: STORY_1_2
+        race: ANY
+        name: "Stone & Timber"
+        description: "Mine 200 blocks."
+        objective: MINE
+        target: 200
+        xp: 150
+        shards: 1
+        fragments: 0
+      - id: STORY_1_3
+        race: ANY
+        name: "Well Fed"
+        description: "Eat 15 food items."
+        objective: EAT
+        target: 15
+        xp: 100
+        shards: 1
+        fragments: 0
+
+  CHAPTER_2:
+    name: "Chapter II — Nether Conquest"
+    description: "Face the fires of the Nether."
+    requires: [CHAPTER_1]
+    quests:
+      - id: STORY_2_1
+        race: ANY
+        name: "Into the Fire"
+        description: "Slay 30 Nether mobs."
+        objective: KILL_NETHER
+        target: 30
+        xp: 300
+        shards: 2
+        fragments: 2
+      - id: STORY_2_2
+        race: ANY
+        name: "Obsidian Heart"
+        description: "Mine 64 Nether ores / ancient debris blocks."
+        objective: MINE_NETHER
+        target: 64
+        xp: 300
+        shards: 2
+        fragments: 2
+
+  CHAPTER_3:
+    name: "Chapter III — Deep Dark"
+    description: "Survive the Warden's domain."
+    requires: [CHAPTER_2]
+    quests:
+      - id: STORY_3_1
+        race: ANY
+        name: "Silence Breaker"
+        description: "Defeat a Warden."
+        objective: BOSS_KILL
+        target: 1
+        xp: 600
+        shards: 4
+        fragments: 5
+      - id: STORY_3_2
+        race: ANY
+        name: "Echoes"
+        description: "Collect 16 Echo Shards (mine ancient city loot / kill wardens)."
+        objective: COLLECT_ECHO
+        target: 16
+        xp: 400
+        shards: 3
+        fragments: 4
+
+  CHAPTER_4:
+    name: "Chapter IV — End Liberation"
+    description: "Defeat the Ender Dragon."
+    requires: [CHAPTER_3]
+    quests:
+      - id: STORY_4_1
+        race: ANY
+        name: "Dragon Slayer"
+        description: "Be present for an Ender Dragon kill."
+        objective: DRAGON_KILL
+        target: 1
+        xp: 1000
+        shards: 6
+        fragments: 8
+      - id: STORY_4_2
+        race: ANY
+        name: "End Walker"
+        description: "Slay 25 Endermen / Shulkers."
+        objective: KILL_END
+        target: 25
+        xp: 500
+        shards: 3
+        fragments: 4
+
+  CHAPTER_5:
+    name: "Chapter V — Post-Dragon Ascension"
+    description: "Ascend beyond mortal limits."
+    requires: [CHAPTER_4]
+    quests:
+      - id: STORY_5_1
+        race: ANY
+        name: "Rift Runner"
+        description: "Clear 3 Dimension Rifts."
+        objective: RIFT_CLEAR
+        target: 3
+        xp: 800
+        shards: 5
+        fragments: 10
+      - id: STORY_5_2
+        race: ANY
+        name: "Boss Bane"
+        description: "Defeat 2 Mythic World Bosses."
+        objective: WORLD_BOSS_KILL
+        target: 2
+        xp: 1200
+        shards: 8
+        fragments: 12
+
+# --- Race-specific story flavor quests (shown in addition to chapters) ---
+race-quests:
+  HIGH_ELF:
+    - id: ELF_STORY_1
+      name: "Moonlit Archer"
+      description: "Land 50 bow hits."
+      objective: BOW_HIT
+      target: 50
+      xp: 200
+      shards: 2
+      fragments: 1
+    - id: ELF_STORY_2
+      name: "Skybound"
+      description: "Reach Y=200 altitude 5 times."
+      objective: ALTITUDE
+      target: 5
+      xp: 200
+      shards: 2
+      fragments: 1
+  MOUNTAIN_DWARF:
+    - id: DWARF_STORY_1
+      name: "Deep Delver"
+      description: "Mine 100 ores below Y=16."
+      objective: MINE_DEEP
+      target: 100
+      xp: 200
+      shards: 2
+      fragments: 1
+    - id: DWARF_STORY_2
+      name: "Master Smith"
+      description: "Smelt 64 items."
+      objective: SMELT
+      target: 64
+      xp: 200
+      shards: 2
+      fragments: 1
+  BLOOD_ORC:
+    - id: ORC_STORY_1
+      name: "Blood Sport"
+      description: "Win 10 melee fights (kill mobs with melee)."
+      objective: MELEE_KILL
+      target: 10
+      xp: 200
+      shards: 2
+      fragments: 1
+    - id: ORC_STORY_2
+      name: "Feast"
+      description: "Eat 20 meat items."
+      objective: EAT_MEAT
+      target: 20
+      xp: 200
+      shards: 2
+      fragments: 1
+  UNDEAD:
+    - id: UNDEAD_STORY_1
+      name: "Soul Harvest"
+      description: "Slay 30 living mobs (non-undead)."
+      objective: KILL_LIVING
+      target: 30
+      xp: 200
+      shards: 2
+      fragments: 1
+    - id: UNDEAD_STORY_2
+      name: "Night Hunter"
+      description: "Slay 15 mobs at night."
+      objective: KILL_NIGHT
+      target: 15
+      xp: 200
+      shards: 2
+      fragments: 1
+  DRAGONBORN:
+    - id: DRAGON_STORY_1
+      name: "Wyrm's Path"
+      description: "Fly 2000 blocks with Elytra."
+      objective: FLY
+      target: 2000
+      xp: 200
+      shards: 2
+      fragments: 1
+    - id: DRAGON_STORY_2
+      name: "Ember Walker"
+      description: "Spend 5 minutes within 5 blocks of lava/fire."
+      objective: LAVA_TIME
+      target: 300
+      xp: 200
+      shards: 2
+      fragments: 1
+
+# --- Rotating Daily Contracts (3 random per day, per race) ---
+daily-contracts:
+  pool:
+    - id: DAILY_KILL
+      name: "Cull the Wilds"
+      description: "Slay 20 mobs."
+      objective: KILL
+      target: 20
+      xp: 120
+      shards: 1
+      fragments: 1
+    - id: DAILY_MINE
+      name: "Prospector"
+      description: "Mine 150 blocks."
+      objective: MINE
+      target: 150
+      xp: 120
+      shards: 1
+      fragments: 1
+    - id: DAILY_FISH
+      name: "Angler"
+      description: "Catch 8 fish."
+      objective: FISH
+      target: 8
+      xp: 100
+      shards: 1
+      fragments: 1
+    - id: DAILY_CRAFT
+      name: "Artisan"
+      description: "Craft 24 items."
+      objective: CRAFT
+      target: 24
+      xp: 100
+      shards: 1
+      fragments: 1
+    - id: DAILY_EXPLORE
+      name: "Wanderer"
+      description: "Travel 3000 blocks."
+      objective: TRAVEL
+      target: 3000
+      xp: 120
+      shards: 1
+      fragments: 1
+    - id: DAILY_PVP
+      name: "Duelist"
+      description: "Win 2 PvP fights."
+      objective: PVP_WIN
+      target: 2
+      xp: 200
+      shards: 2
+      fragments: 2
+  # How many contracts are offered per day.
+  count: 3
+  SHADOW_STALKER:
+    - id: SHADOW_STEALTH_1
+      name: "Umbra's Edge"
+      description: "Kill 30 mobs while sneaking in darkness (light <7) using a blade."
+      objective: SHADOW_KILL
+      reward-xp: 300
+      reward-item: SHADOWFANG_DAGGER
+    - id: SHADOW_STEALTH_2
+      name: "Phantom Master"
+      description: "Use Phantom Strike 20 times and land 5 kills from behind."
+      objective: PHANTOM_KILL
+      reward-xp: 400
+      reward-item: NIGHTSHROUD_CHESTPLATE
+  LIGHT_BEARER:
+    - id: LIGHT_HOLY_1
+      name: "Blessed Crusade"
+      description: "Heal 100 hearts to allies and kill 25 undead mobs."
+      objective: HOLY_HEAL_KILL
+      reward-xp: 350
+      reward-item: DAWNBLAZE_SWORD
+    - id: LIGHT_HOLY_2
+      name: "Solar Rebirth"
+      description: "Hold a Sanctuary active for 60 total seconds and survive with <5 hearts."
+      objective: SANCTUARY_SURVIVE
+      reward-xp: 500
+      reward-item: AEGIS_PLATE
+  WILD_SHAMAN:
+    - id: WILD_BEAST_1
+      name: "Primal Bond"
+      description: "Summon a companion, kill 20 mobs with it active, and stay in forest biomes 100 minutes."
+      objective: BEAST_KILL
+      reward-xp: 300
+      reward-item: SPIRITBONE_STAFF
+    - id: WILD_BEAST_2
+      name: "Ancient Call"
+      description: "Use Primal Roar 15 times; collect 10 Primal Spirit from forest exploration."
+      objective: PRIMAL_ROAR
+      reward-xp: 450
+      reward-item: HIDE_CLOAK
