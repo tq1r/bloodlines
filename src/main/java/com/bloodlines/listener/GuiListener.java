@@ -71,9 +71,8 @@ public class GuiListener implements Listener {
             return;
         }
         // Match by display name (stripped of color codes via MiniMessage strip).
-        String name = clicked.getItemMeta() == null ? "" : ComponentUtil.plain(
-                net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(
-                        clicked.getItemMeta().displayName()));
+        String name = clicked.getItemMeta() == null || clicked.getItemMeta().displayName() == null
+                        ? "" : ComponentUtil.plain(clicked.getItemMeta().displayName());
         for (SkillNode node : plugin.getSkillTreeManager().skillsForRace(p.getRace())) {
             if (node.name().equalsIgnoreCase(name)) {
                 if (plugin.getSkillTreeManager().unlock(player, node)) {
@@ -90,9 +89,8 @@ public class GuiListener implements Listener {
 
     private void handleQuests(Player player, GuiHolder holder, ItemStack clicked) {
         if (clicked.getType() == Material.ARROW) {
-            String name = clicked.getItemMeta() == null ? "" : ComponentUtil.plain(
-                    net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(
-                            clicked.getItemMeta().displayName()));
+            String name = clicked.getItemMeta() == null || clicked.getItemMeta().displayName() == null
+                        ? "" : ComponentUtil.plain(clicked.getItemMeta().displayName());
             int next = name.toLowerCase().contains("next") ? holder.getPage() + 1 : holder.getPage() - 1;
             plugin.getQuestGui().open(player, next);
         }
@@ -100,16 +98,14 @@ public class GuiListener implements Listener {
 
     private void handleForge(Player player, GuiHolder holder, ItemStack clicked) {
         if (clicked.getType() == Material.ARROW) {
-            String name = clicked.getItemMeta() == null ? "" : ComponentUtil.plain(
-                    net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(
-                            clicked.getItemMeta().displayName()));
+            String name = clicked.getItemMeta() == null || clicked.getItemMeta().displayName() == null
+                        ? "" : ComponentUtil.plain(clicked.getItemMeta().displayName());
             int next = name.toLowerCase().contains("next") ? holder.getPage() + 1 : holder.getPage() - 1;
             plugin.getForgeGui().open(player, next);
             return;
         }
-        String name = clicked.getItemMeta() == null ? "" : ComponentUtil.plain(
-                net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(
-                        clicked.getItemMeta().displayName()));
+        String name = clicked.getItemMeta() == null || clicked.getItemMeta().displayName() == null
+                        ? "" : ComponentUtil.plain(clicked.getItemMeta().displayName());
         for (var recipe : plugin.getConfigManager().getForgeRecipes()) {
             if (recipe.name().equalsIgnoreCase(name)) {
                 craft(player, recipe.id());

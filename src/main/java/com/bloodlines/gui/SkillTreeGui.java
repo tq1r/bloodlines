@@ -41,7 +41,7 @@ public class SkillTreeGui {
                 List.of("<gray>1 point per Race Level. Click a node to unlock.</gray>")));
         inv.setItem(0, named(Material.DIAMOND_SWORD, "<red>COMBAT</red>", List.of()));
         inv.setItem(1, named(Material.BUCKET, "<aqua>UTILITY</aqua>", List.of()));
-        inv.setItem(2, named(Material.HEART, "<green>PASSIVE</green>", List.of()));
+        inv.setItem(2, named(Material.RED_DYE, "<green>PASSIVE</green>", List.of()));
 
         List<SkillNode> nodes = plugin.getSkillTreeManager().skillsForRace(p.getRace());
         int slot = 9;

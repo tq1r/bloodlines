@@ -19,7 +19,7 @@ repositories {
 
 dependencies {
     // Paper 26.3 API (Java 25). Pure Paper API only — no NMS, no reobfJar.
-    compileOnly("io.papermc.paper:paper-api:26.3.build.")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
 
     // Floodgate API — soft-depend. All calls are guarded so the plugin runs
     // fine on Java-only servers. See util/GeyserUtil.java (reflection wrapper).
