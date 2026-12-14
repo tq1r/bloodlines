@@ -150,8 +150,8 @@ public class AbilityManager {
         to.setY(Math.max(to.getY(), from.getY()));
         // Simple blink: teleport if destination is safe-ish, else slide.
         player.teleport(to);
-        player.getWorld().spawnParticle(Particle.WIND_BURST, from.add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.2);
-        player.getWorld().spawnParticle(Particle.WIND_BURST, to.add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.2);
+        player.getWorld().spawnParticle(Particle.GUST, from.add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.2);
+        player.getWorld().spawnParticle(Particle.GUST, to.add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.2);
         player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 100, 0, false, false, false));
         player.playSound(to, Sound.ENTITY_ENDERMAN_TELEPORT, 0.6f, 1.2f);
         // Note: cooldown reduction skill is applied by shortening stored cooldown.
@@ -224,7 +224,7 @@ public class AbilityManager {
         if (p == null) {
             return false;
         }
-        long durationSec = 20 + (int) plugin.getSkillTreeManager().getNumericBonus(player, "overdrive-duration");
+        int durationSec = 20 + (int) plugin.getSkillTreeManager().getNumericBonus(player, "overdrive-duration");
         p.setOverdriveUntil(System.currentTimeMillis() + durationSec * 1000L);
         player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, durationSec * 20, 2, false, false, false));
         player.sendMessage(ComponentUtil.mm("<gold>Runic Overdrive! Max efficiency + auto-smelt for " + durationSec + "s.</gold>"));
@@ -301,7 +301,7 @@ public class AbilityManager {
         for (int i = 0; i < count; i++) {
             var type = i % 2 == 0 ? org.bukkit.entity.EntityType.SKELETON : org.bukkit.entity.EntityType.ZOMBIE;
             LivingEntity minion = (LivingEntity) player.getWorld().spawnEntity(loc.clone().add(i - 1, 0, i - 1), type);
-            minion.setCustomName(ComponentUtil.mm("<gray>Thrall of " + player.getName() + "</gray>"));
+            minion.customName(ComponentUtil.mm("<gray>Thrall of " + player.getName() + "</gray>"));
             minion.setCustomNameVisible(false);
             // Ally behavior: target nearby monsters (simple: set target to nearest monster).
             minion.getWorld().getNearbyEntities(minion.getLocation(), 16, 8, 16).stream()
@@ -374,7 +374,7 @@ public class AbilityManager {
             player.getWorld().spawnParticle(Particle.DRAGON_BREATH, p, 15, 0.6, 0.6, 0.6, 0.1);
             player.getWorld().spawnParticle(Particle.FLAME, p, 10, 0.6, 0.6, 0.6, 0.1);
         }
-        player.playSound(loc, Sound.ENTITY_ENDER_DRAGON_SHOOT_FIREBALL, 0.7f, 0.8f);
+        player.playSound(loc, Sound.ENTITY_ENDER_DRAGON_SHOOT, 0.7f, 0.8f);
         for (Entity e : player.getWorld().getNearbyEntities(loc, radius, 4.0, radius)) {
             if (e instanceof LivingEntity le && e != player) {
                 // Only hit entities roughly in front.
@@ -416,7 +416,6 @@ public class AbilityManager {
             }
         }
     }
-}
 
     // ================= SHADOW STALKER =================
 
@@ -427,7 +426,7 @@ public class AbilityManager {
         Location to = from.clone().add(dir.multiply(4.5 * mult));
         if (to.getBlock().getType().isAir()) {
             player.teleport(to);
-            player.getWorld().spawnParticle(Particle.SMOKE_LARGE, from.add(0, 1, 0), 15, 0.5, 0.5, 0.5, 0.2);
+            player.getWorld().spawnParticle(Particle.LARGE_SMOKE, from.add(0, 1, 0), 15, 0.5, 0.5, 0.5, 0.2);
             player.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, to.add(0, 1, 0), 15, 0.5, 0.5, 0.5, 0.2);
             player.playSound(to, Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 1.2f);
             for (Entity e : to.getWorld().getNearbyEntities(to, 2.5, 2.0, 2.5)) {
@@ -474,7 +473,7 @@ public class AbilityManager {
     }
 
     private boolean divineShield(Player player) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 15 * 20, 1, false, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 15 * 20, 1, false, false, false));
         player.playSound(player.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 0.8f, 1.0f);
         player.sendMessage(ComponentUtil.mm("<yellow>Divine Shield active! Reflecting melee.</yellow>"));
         return true;
@@ -490,8 +489,8 @@ public class AbilityManager {
         wolf.setTamed(true);
         wolf.setOwner(player);
         wolf.setAdult();
-        wolf.setCollarColor(DyeColor.DARK_PURPLE);
-        wolf.setCustomName(ComponentUtil.mm("<dark_green>Primal Companion</dark_green>"));
+        wolf.setCollarColor(DyeColor.PURPLE);
+        wolf.customName(ComponentUtil.mm("<dark_green>Primal Companion</dark_green>"));
         wolf.setCustomNameVisible(true);
         wolf.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 600, 0, false, false, false));
         player.sendMessage(ComponentUtil.mm("<green>Summon Beast: Primal Companion joined you!</green>"));
@@ -501,8 +500,8 @@ public class AbilityManager {
     private boolean primalRoar(Player player) {
         double mult = awakenedMultiplier(player);
         Location loc = player.getLocation();
-        player.getWorld().spawnParticle(Particle.VILLAGER_HAPPY, loc, 40, 6.0, 2.0, 6.0, 0.3);
-        player.playSound(loc, Sound.ENTITY_WOLF_HOWL, 0.8f, 1.0f);
+        player.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, loc, 40, 6.0, 2.0, 6.0, 0.3);
+        player.playSound(loc, Sound.ENTITY_WOLF_AMBIENT, 0.8f, 1.0f);
         for (Entity e : loc.getWorld().getNearbyEntities(loc, 8.0, 3.0, 8.0)) {
             if (e == player) {
                 player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 100, 0, false, false, true));
@@ -512,7 +511,7 @@ public class AbilityManager {
             }
             // No ally buffs. Fear enemies only.
             if (e instanceof LivingEntity le && !(le instanceof Player)) {
-                le.addPotionEffect(new PotionEffect(PotionEffectType.CONFUSION, 60, 1, false, false, false));
+                le.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 60, 1, false, false, false));
             }
         }
         return true;

@@ -8,7 +8,10 @@ public enum ResourceType {
     FORGE_HEAT("Forge Heat"),
     BLOODLUST("Bloodlust"),
     SOUL_ESSENCE("Soul Essence"),
-    DRACONIC_FURY("Draconic Fury");
+    DRACONIC_FURY("Draconic Fury"),
+    SHADOW_ESSENCE("Shadow Essence"),
+    DIVINE_LIGHT("Divine Light"),
+    PRIMAL_SPIRIT("Primal Spirit");
 
     private final String displayName;
 
@@ -39,6 +42,9 @@ public enum ResourceType {
             case BLOODLUST -> RaceType.BLOOD_ORC;
             case SOUL_ESSENCE -> RaceType.UNDEAD;
             case DRACONIC_FURY -> RaceType.DRAGONBORN;
+            case SHADOW_ESSENCE -> RaceType.SHADOW_STALKER;
+            case DIVINE_LIGHT -> RaceType.LIGHT_BEARER;
+            case PRIMAL_SPIRIT -> RaceType.WILD_SHAMAN;
         };
     }
 }
