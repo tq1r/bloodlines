@@ -282,7 +282,7 @@ public class EndgameManager {
                     (plugin.getRandom().nextDouble() - 0.5) * 12);
             Entity e = world.spawnEntity(at, type);
             if (e instanceof LivingEntity le) {
-                le.setCustomName(ComponentUtil.mm("<dark_purple>Riftspawn</dark_purple>"));
+                le.customName(ComponentUtil.mm("<dark_purple>Riftspawn</dark_purple>"));
             }
         }
         Bukkit.broadcast(ComponentUtil.mm("<dark_purple>Rift wave " + wave + "/" + plugin.getConfigManager().getRiftWaves() + " at "
@@ -313,7 +313,7 @@ public class EndgameManager {
             clearRift();
             return;
         }
-        boss.setCustomName(ComponentUtil.mm("<red><bold>" + cfg.name() + "</bold></red>"));
+        boss.customName(ComponentUtil.mm("<red><bold>" + cfg.name() + "</bold></red>"));
         boss.setCustomNameVisible(true);
         var hp = boss.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
         if (hp != null) {
