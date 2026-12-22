@@ -1,0 +1,45 @@
+name: Bloodlines
+version: '1.1.0-8races'
+main: com.bloodlines.BloodlinesPlugin
+api-version: '26.3'
+authors:
+  - Bloodlines
+description: 'Long-term fantasy RPG — 5 races, skill trees, quests, and post-Ender-Dragon endgame. Paper 26.3 / Java 25. Geyser + Floodgate crossplay ready.'
+
+dependencies:
+  server:
+    Floodgate:
+      load: BEFORE
+      required: false
+      join-classpath: true
+      version: '2.2.4'
+
+commands:
+  bloodlines:
+    description: 'Bloodlines admin commands (race awakening, status, reload)'
+    usage: /bloodlines <start|status|reload|setrace|reset>
+    permission: bloodlines.admin
+  raceadmin:
+    description: 'Alias for /bloodlines'
+    usage: /raceadmin <start|status|reload|setrace|reset>
+    permission: bloodlines.admin
+  race:
+    description: 'Open the Race Hub and race sub-menus'
+    usage: /race [skills|quests|forge|ascend|info]
+    permission: bloodlines.player
+
+permissions:
+  bloodlines.admin:
+    description: 'Full Bloodlines admin access'
+    default: op
+    children:
+      bloodlines.player: true
+  bloodlines.player:
+    description: 'Use race commands and abilities'
+    default: true
+  bloodlines.bypass.daily-cap:
+    description: 'Bypass the daily Race XP soft-cap'
+    default: op
+  bloodlines.bypass.cooldown:
+    description: 'Bypass ability cooldowns (testing)'
+    default: op

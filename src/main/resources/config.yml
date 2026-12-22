@@ -1,0 +1,90 @@
+# ============================================================
+#  Bloodlines — config.yml
+#  Global plugin settings. Hot-reload with /bloodlines reload.
+# ============================================================
+
+# --- Database ---
+database:
+  # sqlite (default, zero-setup) | mysql
+  type: sqlite
+  sqlite-file: bloodlines.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: bloodlines
+    username: bloodlines
+    password: "change-me"
+    pool-size: 10
+
+# --- Race Awakening ---
+awakening:
+  # Weighted roll. Weights are relative; uniform = all 1.0.
+  # Keys must match races.yml race ids.
+  weighted: true
+  weights:
+    HIGH_ELF: 1.0
+    MOUNTAIN_DWARF: 1.0
+    BLOOD_ORC: 1.0
+    UNDEAD: 1.0
+    DRAGONBORN: 1.0
+    SHADOW_STALKER: 1.0
+    LIGHT_BEARER: 1.0
+    WILD_SHAMAN: 1.0
+  # Announce the awakening to the whole server with titles + particles.
+  announce: true
+
+# --- Race XP & Leveling (Levels 1-50) ---
+leveling:
+  max-level: 50
+  # XP required to go from level N to N+1 is: base + (N * per-level)
+  xp-base: 100
+  xp-per-level: 40
+  # Daily soft-cap: after this much Race XP in a day, further XP is
+  # multiplied by diminishing-factor until reset (midnight local).
+  daily-soft-cap: 1500
+  diminishing-factor: 0.25
+  # Multiplier applied to all Race XP (e.g. during Race Wars buffs).
+  global-multiplier: 1.0
+
+# --- Resources (per-race values live in races.yml; these are global tunables) ---
+resources:
+  # Ticks between resource regen ticks (20 = 1 second).
+  regen-period-ticks: 20
+  # Show the resource as an ActionBar (true) or a BossBar (false).
+  use-actionbar: true
+
+# --- Abilities (crossplay triggers) ---
+abilities:
+  # Primary: sneak + swap-hand (F / Bedrock offhand button) OR right-click catalyst.
+  primary-requires-sneak: true
+  # Secondary: double-sneak within this window (ms).
+  double-sneak-window-ms: 400
+  # Cooldowns are per-race in races.yml; this is a global floor.
+  global-cooldown-ms: 500
+
+# --- GUI ---
+gui:
+  # Page size for skill tree / quest lists (must fit a 54-slot chest).
+  page-size: 45
+
+# --- Messages (MiniMessage) ---
+messages:
+  prefix: "<gradient:#a855f7:#6366f1><bold>Bloodlines</bold></gradient> <dark_gray>»</dark_gray> "
+  no-race: "<red>You have no race yet. An admin must run <yellow>/bloodlines start</yellow> first.</red>"
+  race-assigned: "<gold>Your bloodline awakens: <yellow>{race}</yellow></gold>"
+  not-enough-resource: "<red>Not enough {resource}. ({current}/{max})</red>"
+  on-cooldown: "<red>Ability on cooldown: <yellow>{seconds}s</yellow></red>"
+  skill-unlocked: "<green>Unlocked skill: <yellow>{skill}</yellow></green>"
+  skill-locked: "<red>Cannot unlock: {reason}</red>"
+  quest-progress: "<aqua>{quest}</aqua> <gray>— {current}/{target}</gray>"
+  quest-complete: "<gold>Quest complete: <yellow>{quest}</yellow> <gray>(+{xp} XP)</gray></gold>"
+  level-up: "<gold><bold>Race Level Up!</bold> You are now level <yellow>{level}</yellow>. Skill points: <yellow>{points}</yellow></gold>"
+  ascended: "<gradient:#f59e0b:#ef4444><bold>ASCENSION!</bold></gradient> <yellow>{player}</yellow> <gray>has ascended to Tier {tier}</gray>"
+  dragon-defeated: "<gradient:#8b5cf6:#ec4899><bold>WORLD AWAKENING</bold></gradient> <gray>The Ender Dragon has fallen. Endgame systems are now unlocked!</gray>"
+  rift-spawned: "<red><bold>RIFT</bold></red> <gray>A {rift} rift opened at <yellow>{coords}</yellow> in <yellow>{world}</yellow></gray>"
+  boss-spawned: "<red><bold>WORLD BOSS</bold></red> <gray>{boss} has emerged at <yellow>{coords}</yellow>!</gray>"
+  war-started: "<gold><bold>RACE WAR</bold></gold> <gray>Capture the Astral Beacon! Winning race: <yellow>{race}</yellow></gray>"
+  war-won: "<gold><bold>{race}</bold></gold> <gray>wins the Race War! 24h buff: <yellow>{buff}</yellow></gray>"
+
+# --- Misc ---
+debug: false
