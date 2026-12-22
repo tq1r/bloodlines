@@ -1,33 +1,50 @@
 name: Build Bloodlines
-
 on:
-  push:
-    branches:
-      - arena/5cf884e6-bloodlines
-  workflow_dispatch:
-
+ push:
+ branches:
+ - arena/5cf884e6-bloodlines
+ workflow_dispatch:
 permissions:
-  contents: read
-
+ contents: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v5
-    - name: Set up Java 25
-      uses: actions/setup-java@v5
-      with:
-        java-version: '25'
-        distribution: 'temurin'
-        cache: 'gradle'
-    - name: Build with Gradle (system gradle + shadow)
-      run: |
-        gradle --version
-        gradle --no-daemon clean shadowJar
-    - name: Upload built JAR
-      uses: actions/upload-artifact@v4
-      with:
-        name: bloodlines-plugin
-        path: build/libs/*.jar
-        if-no-files-found: error
-        retention-days: 14
+ build:
+ runs-on: ubuntu-latest
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v5
+
+  - name: Set up Java 25
+    uses: actions/setup-java@v5
+    with:
+      java-version: '25'
+      distribution: temurin
+
+  - name: Install Gradle
+    uses: gradle/actions/setup-gradle@v4
+    with:
+      gradle-version: '9.1.0'
+
+  - name: Verify environment
+    run: |
+      java -version
+      gradle --version
+
+  - name: Build Bloodlines
+    run: gradle --no-daemon clean shadowJar
+
+  - name: Verify output
+    run: |
+      echo "Checking generated JAR..."
+      ls -lah build/libs/
+      test -f build/libs/bloodlines-1.2.1.jar
+      jar tf build/libs/bloodlines-1.2.1.jar > /dev/null
+
+  - name: Upload Bloodlines JAR
+    uses: actions/upload-artifact@v4
+    with:
+      name: bloodlines-1.2.1
+      path: build/libs/bloodlines-1.2.1.jar
+      if-no-files-found: error
+      retention-days: 30
+
+
