@@ -517,4 +517,3 @@ public class AbilityManager {
         }
         return true;
     }
-}

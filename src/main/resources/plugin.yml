@@ -1,5 +1,5 @@
 name: Bloodlines
-version: 1.2.0-8r6r6-8r6r6-8r6r6-8r6r6-r6r6
+version: 1.2.1-8r6r6-8r6r6-8r6r6-8r6r6-r6r6
 main: com.bloodlines.BloodlinesPlugin
 api-version: '26.3'
 description: Custom race plugin with directional weapons, custom passives, NETHER_STAR catalyst.
